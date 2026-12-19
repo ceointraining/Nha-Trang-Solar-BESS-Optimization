@@ -1,0 +1,85 @@
+# NhaTrang-Solar-BESS-Optimization — Single Source of Truth Configuration
+# Values marked null are intentionally TBD until verified from official sources.
+# Every parameter is documented in documentation/assumptions.md.
+
+project:
+  name: "NhaTrang-Solar-BESS-Optimization"
+  author: "Ame"
+  study_type: "Independent techno-economic research (hypothetical 50-room hotel)"
+
+location:
+  city: "Nha Trang"
+  province: "Khanh Hoa"
+  country: "Vietnam"
+  latitude: 12.2388          # ASSUMED representative central coastal Nha Trang
+  longitude: 109.1967
+  timezone: "Asia/Ho_Chi_Minh"
+  target_year: 2025          # TBD: verify completeness on NASA POWER (Day 2)
+  buffer_days: 2             # Download extra UTC days around year boundary before trimming
+
+nasa_power:
+  base_url: "https://power.larc.nasa.gov/api/temporal/hourly/point"
+  community: "RE"
+  time_standard: "UTC"
+  parameters:
+    - "ALLSKY_SFC_SW_DWN"    # GHI (Global Horizontal Irradiance)
+    - "ALLSKY_SFC_SW_DNI"    # DNI (Direct Normal Irradiance)
+    - "ALLSKY_SFC_SW_DIFF"   # DHI (Diffuse Horizontal Irradiance)
+    - "T2M"                  # Air temperature at 2 m
+    - "WS10M"                # Wind speed at 10 m
+
+hotel:
+  rooms: 50
+  archetype: "Mid-size 3-star urban/coastal tourist hotel"
+  estimated_floors: 7
+  usable_roof_area_m2_min: 300   # ESTIMATED clear area for solar
+  usable_roof_area_m2_max: 350
+  annual_demand_kwh:
+    low: null                    # TBD Day 3 (CHSB benchmark + transparent assumptions)
+    base: null
+    high: null
+
+system_rules:
+  boundary: "AC_side"
+  allow_grid_export: false       # Base case: zero export (excess curtailed)
+  allow_grid_charging: false     # Base case: PV surplus charging only
+  allow_simultaneous_ch_dis: false
+
+pv:
+  capacity_range_kwp: [10, 20, 30, 40, 50, 60]  # Initial coarse grid (0 added for baseline)
+  dc_ac_ratio: 1.15              # ASSUMED tentative commercial ratio (confirm Day 4)
+  surface_tilt_deg: null         # TBD Day 4 (initial idea: ~12 deg)
+  surface_azimuth_deg: null      # TBD Day 4 (180 = South in pvlib convention)
+  transposition_model: "haydavies"
+  cell_temp_model: null          # TBD Day 4 (Faiman or SAPM)
+  gamma_pmax_per_c: null         # TBD Day 4 (from selected real datasheet, negative!)
+  inverter_eff: null             # TBD Day 4 (from selected real datasheet)
+  dc_loss_factor: null           # TBD Day 4 (excluding inverter loss — no double counting!)
+  assumed_lifetime_years: 25
+  annual_degradation_rate: null  # TBD Day 9 (e.g., ~0.005/yr or flat sensitivity)
+
+bess:
+  capacity_range_kwh: [0, 20, 40, 60, 80, 100]  # Initial coarse grid (0 = PV-only)
+  duration_hours: 2.0            # P_max = E_nom / 2.0 hours (2-hr C-rate)
+  soc_min: 0.20                  # 20%
+  soc_max: 0.90                  # 90%
+  initial_soc: 0.50              # Refined by 2-pass cyclic annual condition
+  round_trip_efficiency: null    # TBD Day 6 (AC-to-AC, combined PCS + cell)
+  assumed_lifetime_years: null   # TBD Day 6/9 (from selected LFP datasheet)
+
+economics:
+  analysis_horizon_years: 10
+  currency: "VND"
+  price_framework: "real"        # Constant real VND (no mixing nominal escalation + real discount)
+  vat_included: false            # ASSUMED provisional (verify consistency across CapEx & tariff!)
+  voltage_level_base: "low_voltage_le_1kv"   # Sensitivity: "medium_voltage_gt_1kv"
+  evn_tou_rates_vnd_per_kwh:
+    normal: null                 # TBD Day 2/9 (verify live on en.evn.com.vn)
+    off_peak: null
+    peak: null
+  capex_pv_vnd_per_kwp: null     # TBD Day 3/9
+  capex_bess_vnd_per_kwh: null   # TBD Day 3/9
+  opex_pv_pct_capex_per_yr: null # TBD Day 9
+  opex_bess_pct_capex_per_yr: null
+  real_discount_rate: null       # TBD Day 9
+  pv_year10_residual_fraction: 0.60  # Straight-line (15/25) base; test 0.0 as sensitivity
