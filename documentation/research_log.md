@@ -13,7 +13,7 @@ This log records daily progress, engineering concepts learned, decisions, errors
   - Formalized the research question, 6 sub-questions, 50-room hotel scenario, roof-area feasibility check, AC-side system-boundary diagram, Scenarios A/B/C, and technical/economic metrics in `documentation/research_design.md`.
   - Created the initial Assumptions Register (`documentation/assumptions.md`) with strict source-integrity tags (`RETRIEVED`, `PUBLISHED`, `ESTIMATED`, `ASSUMED`, `SYNTHETIC`, `TBD`).
   - Created `documentation/methodology.md`, `documentation/limitations.md`, `config/config.yaml`, `data/data_dictionary.md`, `references/sources.md`, `.gitignore`, and starter `README.md`.
-  - Started setting up `.venv` virtual environment and installing core scientific Python libraries.
+  - Created `.venv` virtual environment and verified clean imports for `pandas 3.1.2`, `numpy 2.5.5`, `scipy 1.18.1`, `requests 2.34.2`, `pvlib 0.16.1`, `matplotlib 3.11.2`, `seaborn 0.13.2`, `pyyaml 6.0.5`, `pytest 9.2.0`, and `jupyter 1.1.1`. Saved pinned `requirements.txt`.
 - **Engineering concepts covered:**
   - Common **AC-side energy boundary** (avoiding DC/AC mixing errors).
   - Difference between **Solar Self-Consumption Ratio (SCR)** and **Energy Self-Sufficiency Ratio (SSR)**.
