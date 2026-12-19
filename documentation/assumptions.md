@@ -1,75 +1,68 @@
-# Initial Assumptions Register
+# Assumptions Register (Post-Audit Baseline)
 
 **Project:** `NhaTrang-Solar-BESS-Optimization`  
-**Last updated:** 2026-12-19 (Day 1)
+**Last updated:** 2026-12-19 (Day 1 independent audit)
 
-### Status Tags (Source Integrity — Part 14.7)
-- `RETRIEVED` — Downloaded directly from a primary data source (with date & URL).
-- `PUBLISHED` — Taken from an official regulation, datasheet, or peer-reviewed/institutional benchmark.
-- `ESTIMATED` — Derived transparently from published values.
-- `ASSUMED` — Engineering judgment / illustrative modeling assumption (not a measurement).
-- `SYNTHETIC` — Generated mathematically by our model (never presented as meter data).
-- `TBD` — Intentionally left blank until verified from the official source on its scheduled day.
+### Evidence Classification (Section 1.3)
+- **A — Verified fact:** Supported by a directly accessed primary source or reproducible check.
+- **B — Literature-supported assumption:** Supported by published technical/official literature, not directly measured for this hypothetical building.
+- **C — Engineering assumption:** Selected for modeling based on transparent engineering rationale.
+- **D — Scenario assumption:** Deliberately chosen alternative to test uncertainty or operating cases.
+- **E — Pending verification:** Insufficient evidence currently available (`null` in `config.yaml` where numerical).
 
 ---
 
-## 1. Study Scope & Location
-
-| ID | Parameter | Value | Unit | Status | Source / Rationale | Review Day |
-|---|---|---|---|---|---|---|
-| A-01 | Location name | Nha Trang, Khánh Hòa, Vietnam | — | `ASSUMED` | Research brief | Day 1 |
-| A-02 | Latitude / Longitude | `12.2388, 109.1967` | deg | `ASSUMED` | Representative central coastal Nha Trang point *(edit if you prefer a specific area)* | Day 2 |
-| A-03 | Time zone | `Asia/Ho_Chi_Minh` (UTC+7) | — | `PUBLISHED` | Vietnam standard civil time (no DST) | Day 2 |
-| A-04 | Target calendar year | `2025` | year | `TBD` | Latest complete calendar year before Dec 2026; verify NASA POWER completeness | Day 2 |
-| A-05 | Time step | `1.0` | hour | `ASSUMED` | Matches NASA POWER hourly endpoint | Day 2 |
-
-## 2. Building Scenario (Hypothetical 50-Room Hotel)
-
-| ID | Parameter | Value | Unit | Status | Source / Rationale | Review Day |
-|---|---|---|---|---|---|---|
-| B-01 | Room count | `50` | rooms | `ASSUMED` | Research brief | Day 1 |
-| B-02 | Archetype | Mid-size 3-star tourist hotel (~7 floors) | — | `ASSUMED` | Representative Nha Trang commercial hotel | Day 3 |
-| B-03 | Usable clear roof area | `300–350` | m² | `ESTIMATED` | Check physical feasibility for 10–60 kWp (~5–6 m²/kWp) | Day 4 |
-| B-04 | Annual electricity demand (Low/Base/High) | `TBD` | kWh/yr | `TBD` | Ground with Cornell CHSB / Hotel Footprints benchmarks | Day 3 |
-| B-05 | Demand profile shape | Hourly end-use model | kW | `SYNTHETIC` | Clearly labeled synthetic; never meter data | Day 3 |
-
-## 3. System Architecture & PV Model
-
-| ID | Parameter | Value | Unit | Status | Source / Rationale | Review Day |
-|---|---|---|---|---|---|---|
-| P-01 | Energy boundary | Common AC-side building bus | — | `ASSUMED` | Prevents DC/AC mixing error | Day 1 |
-| P-02 | Grid export | `0` (curtail excess) | kWh | `ASSUMED` | Zero-export self-consumption base case *(conservative vs. Decree 58/2025 & 243/2026)* | Day 1 |
-| P-03 | PV search range | `10–60` (plus `0` baseline) | kWp DC | `ASSUMED` | Research brief; check against roof area on Day 4 | Day 4 |
-| P-04 | Module specs (`efficiency`, `gamma`) | `TBD` | %, %/°C | `TBD` | Select 1 real Tier-1 datasheet PDF | Day 4 |
-| P-05 | Array tilt / azimuth | `TBD` (initial idea: ~12° tilt, 180° South) | deg | `ASSUMED` | Latitude-matched rule of thumb; refine on Day 4 | Day 4 |
-| P-06 | DC/AC ratio | `1.15` (tentative) | — | `ASSUMED` | Typical commercial rooftop sizing; confirm on Day 4 | Day 4 |
-| P-07 | Transposition model | `haydavies` (`pvlib` default) | — | `ASSUMED` | Established anisotropic sky-diffuse model; explain & test vs. alternative if useful | Day 4 |
-| P-08 | Cell temperature model | `TBD` (Faiman or SAPM) | — | `ASSUMED` | Select on Day 4 using `T2M`, `POA`, and `WS10M` | Day 4 |
-| P-09 | Remaining DC loss factor | `TBD` (avoid double-counting inverter!) | % | `ESTIMATED` | Soiling, mismatch, DC wiring, LID documented separately | Day 4 |
-
-## 4. Battery Energy Storage System (BESS)
-
-| ID | Parameter | Value | Unit | Status | Source / Rationale | Review Day |
-|---|---|---|---|---|---|---|
-| S-01 | BESS search range | `0–100` | kWh nominal | `ASSUMED` | Research brief (`0` = PV-only) | Day 6 |
-| S-02 | Chemistry | LFP (LiFePO₄), AC-coupled | — | `ASSUMED` | Standard commercial stationary storage | Day 6 |
-| S-03 | Power rating (duration) | `E_nom / 2` (2-hour battery) | kW | `ASSUMED` | Research brief; test 4-hr as sensitivity | Day 6 |
-| S-04 | SOC limits | `20% – 90%` | % | `ASSUMED` | Preliminary range; verify against selected datasheet | Day 6 |
-| S-05 | AC-to-AC round-trip efficiency | `TBD` (symmetric `η_ch = η_dis = √η_RTE`) | % | `TBD` | Verify datasheet; avoid double-counting PCS loss | Day 6 |
-| S-06 | Annual SOC boundary | Cyclic pass (`SOC_end ≈ SOC_start`) | — | `ASSUMED` | Eliminates free starting energy bias | Day 6 |
-| S-07 | Grid charging | Disabled (`False`) | — | `ASSUMED` | Base case solar self-consumption only | Day 1 |
-
-## 5. Tariff & Lifecycle Economics
-
-| ID | Parameter | Value | Unit | Status | Source / Rationale | Review Day |
-|---|---|---|---|---|---|---|
-| E-01 | Analysis horizon | `10` | years | `ASSUMED` | Research brief | Day 1 |
-| E-02 | Price convention | Real terms (constant VND) | — | `ASSUMED` | Avoids mixing nominal cash flows with real discount rate | Day 1 |
-| E-03 | VAT treatment | Excluding VAT consistently *(provisional)* | — | `ASSUMED` | Matches EVN published base tables; check VAT sensitivity | Day 9 |
-| E-04 | Tariff category | Tourist accommodation establishments (ToU) | — | `PUBLISHED` | Verify live decision on `en.evn.com.vn` | Day 2 / Day 9 |
-| E-05 | Voltage level (base case) | Low Voltage (`≤ 1 kV`), MV (`> 1 kV`) as sensitivity | — | `ASSUMED` | Confirm typical 50-room hotel connection plausibility | Day 9 |
-| E-06 | EVN ToU rates & hour schedule | `TBD` | VND/kWh | `TBD` | Retrieve exact official rates & effective date from `en.evn.com.vn` | Day 2 / Day 9 |
-| E-07 | PV / BESS CapEx & O&M | `TBD` | VND/kWp, VND/kWh | `TBD` | Ground with NREL ATB / IRENA / public Vietnam benchmarks | Day 3 / Day 9 |
-| E-08 | Real discount rate | `TBD` (low/base/high) | %/yr | `ASSUMED` | Document transparent range for Vietnam commercial context | Day 9 |
-| E-09 | Year-10 PV residual value | Straight-line remaining life (15/25 = 60% of PV CapEx) vs. `0%` sensitivity | % | `ASSUMED` | Prevents unfairly penalizing 25-year PV in a 10-year NPC window | Day 9 |
-| E-10 | Annual PV degradation | `TBD` (e.g., ~0.5%/yr or flat sensitivity) | %/yr | `ESTIMATED` | Document whether included in base or tested in sensitivity | Day 9 |
+| Parameter | Value | Unit | Classification | Justification | Source | Confidence | Status |
+|---|---|---|---|---|---|---|---|
+| Location name | Nha Trang, Khánh Hòa, Vietnam | — | **C** | Central research scope | Project brief | High | Retained |
+| Study coordinates | `12.2388° N, 109.1967° E` | deg | **C** | Representative central coastal point (NOT a real hotel address); NASA snaps to `12.239° N, 109.197° E` | NASA POWER probe (2026-12-19) | High | Retained |
+| NASA grid elevation | `52.16` | m | **A** | Returned directly by API `geometry.coordinates` | NASA POWER API v2.10.6 | High | Verified |
+| Local civil time zone | `Asia/Ho_Chi_Minh` (UTC+07:00) | — | **A** | Standard Vietnam civil time, no DST | IANA tzdb / `pandas` check | High | Verified |
+| Target weather year | `2025` | year | **E** | Latest complete year before Dec 2026; start & end dates return valid data; full 8,760-hr QA pending Day 2 | NASA POWER probe (2026-12-19) | Medium | Pending Day 2 full check |
+| NASA irradiance units | `Wh/m^2` (GHI, DNI, DHI) | `Wh/m²` | **A** | Returned in API `parameters` metadata (`fill_value = -999.0`); equals avg W/m² over 1-h step | NASA POWER API v2.10.6 | High | **Corrected** (was `W/m²`) |
+| NASA timestamp convention | `hour_beginning` (`YYYYMMDDHH` = `[HH:00, HH+1:00)`) | — | **B** | Documented convention + corroborated by `2025123123` UTC (`06:00` ICT) showing `51.88 Wh/m²` sunrise | NASA POWER docs & probe | Medium-High | Retain; verify edge hours Day 2 |
+| Hotel room count | `50` | rooms | **C** | Central brief scope (hypothetical) | Project brief | High | Retained |
+| Hotel archetype / floors | 3-star mid-size, ~7 floors, ~2,200 m² GFA | — | **C** | Plausible urban/coastal hotel (~44 m²/room incl. common space) | Engineering estimate | Medium | Retained (provisional) |
+| Gross rooftop area | `300–350` | m² | **C** | `~2,200 m² GFA / 7 floors` | Geometry calculation | Medium | **Corrected** (was labeled "usable") |
+| Roof unavailable fraction | `40%` | % | **C** | Parapet setbacks, stair/elevator overrun, HVAC chillers, water tanks | Engineering estimate | Medium | Added in audit |
+| Array packing factor | `80%` | % | **C** | Walkways & row spacing within net usable array zone | Engineering estimate | Medium | Added in audit |
+| Net module-covered area (mid) | `156` | m² | **C** | `325 × (1 − 0.40) × 0.80 = 156 m²` | Reproducible calculation | Medium | Added in audit |
+| Reference PV module | 580 W Tier-1 (2.278 × 1.134 m = `2.583 m²`, ~22.45–22.5% eff, `γ = −0.29%/°C`) | — | **B** | Representative Jinko Tiger Neo / LONGi Hi-MO 6 specs (confirm official PDF Day 4) | Manufacturer datasheet listings | Medium | Pending PDF verification Day 4 |
+| Physically feasible PV max | `~34.8` kWp mid (`30–41` kWp range) | kWp DC | **C** | `floor(156 / 2.583) = 60` modules × `0.580 kWp` | Reproducible calculation | Medium | **Corrected** (was `50–70 kWp`) |
+| PV base-case search range | Recommended `[0, 5..40]` kWp; brief initial `[10..60]` kWp | kWp DC | **D** | `60 kWp` exceeds 7-story mid-case roof; `[45..60]` kept as unconstrained sensitivity | Roof audit | Medium | **Pending user review** |
+| Annual hotel electricity demand | `null` (Low / Base / High) | kWh/yr | **E** | Literature range for Vietnam 3-star hotels ≈ `100–140 kWh/m²/yr` (~`7,500–9,000 kWh/room/yr`) — verify primary papers Day 3 | Vietnam/SEA hotel studies (secondary search) | Low-Medium | Pending Day 3 |
+| Load profile data type | Synthetic hourly end-use profile | kW | **C** | No meter data available; clearly labeled synthetic | Project brief | High | Retained |
+| System energy boundary | Common AC-side building bus | — | **C** | Prevents DC/AC mixing error | Engineering principle | High | Retained |
+| Grid export (base case) | `0` (surplus curtailed) | kWh | **C** | Conservative self-consumption baseline vs. Decree 58/2025 & 243/2026 | Project brief | High | Retained |
+| Grid-to-BESS charging | Disabled (`false`) | — | **C** | Base case solar self-consumption only | Project brief | High | Retained |
+| DC/AC inverter ratio | `1.15` | — | **C** | Common commercial rooftop sizing convention | Engineering estimate | Medium | Tentative (confirm Day 4) |
+| POA transposition model | `haydavies` | — | **C** | Standard anisotropic sky-diffuse model in `pvlib` | `pvlib` docs | High | Retained |
+| Cell temperature model | `null` (Faiman vs. SAPM) | — | **E** | Choose mounting-appropriate model (`insulated_back` vs `open_rack`) on Day 4 | `pvlib` docs | Medium | Pending Day 4 |
+| PV tilt / azimuth | `null` | deg | **E** | Initial idea ~10–12° tilt, 180° (South); check June north-sun impact on Day 4 | Solar geometry | Medium | Pending Day 4 |
+| PV inverter eff / DC loss | `null` | % | **E** | Avoid double-counting inverter loss in `f_loss` | Datasheet Day 4 | Medium | Pending Day 4 |
+| PV lifetime | `25` | years | **B** | Typical commercial solar module warranty/design life | Industry standard | High | Retained |
+| PV annual degradation | `null` | %/yr | **E** | Typically ~0.4–0.6%/yr; finalize base vs. sensitivity Day 9 | Literature Day 9 | Medium | Pending Day 9 |
+| BESS search range | `0–100` (step `20` coarse) | kWh nom. | **D** | Brief initial range; always includes `0` (PV-only) | Project brief | High | Retained |
+| BESS coupling & chemistry | AC-coupled LFP (LiFePO₄) | — | **C** | Matches AC-side balance equation; standard commercial stationary storage | Engineering practice | High | Retained |
+| BESS power rating | `E_nom / 2.0` (2-hr C-rate) | kW | **C** | Modeling assumption, NOT universal battery property; test 4-hr Day 10 | Project brief | Medium | Retained |
+| BESS SOC range | `20% – 90%` (`E_usable = 0.70 × E_nom`) | % | **C** | Preliminary conservative window; verify vs. datasheet Day 6 | Engineering estimate | Medium | Provisional Day 6 |
+| BESS annual SOC boundary | Cyclic pass (`|SOC_end − SOC_start| ≤ 0.1 kWh`) | kWh | **C** | Prevents artificial free starting energy | Energy conservation | High | Retained |
+| BESS AC-to-AC RTE | `null` (`η_ch = η_dis = √η_RTE`) | % | **E** | Combined PCS + cell efficiency (never double-count PCS loss!) | Datasheet Day 6 | Medium | Pending Day 6 |
+| BESS lifetime / replacement | `null` | years | **E** | Confirm selected LFP datasheet cycle/calendar life | Datasheet Day 6/9 | Medium | Pending Day 6/9 |
+| Analysis horizon | `10` | years | **C** | Central brief scope | Project brief | High | Retained |
+| Financial price framework | Constant real VND (no general inflation) | — | **C** | Prevents mixing nominal cash flows with real discount rate | Engineering economics | High | Retained |
+| VAT treatment | Excluding VAT consistently | — | **C** | Matches EVN published base rates; hotel tax recovery status unknown | Decision 2892/QD-BCT | Medium | Provisional (user review) |
+| Tariff category | Tourist accommodation establishments | — | **B** | Distinct category under Vietnam retail tariff framework (Dec. 14/2025/QD-TTg, Circ. 60/2025/TT-BCT) | EVN / MOIT | Medium-High | Confirm primary PDF Day 9 |
+| ToU applicability | 3-period ToU (verify exact Circular 60/2025 clause) | — | **E** | Historical rule: `≥ 2,000 kWh/mo` or `≥ 25 kVA` transformer (hotel >> 2,000 kWh/mo) | Circ. 16/2014 vs. Circ. 60/2025 | Medium | Pending primary-text check |
+| ToU clock windows (ICT) | Peak: Mon–Sat `17:30–22:30` (Sun none); Off-peak: `00:00–06:00`; Normal: rest | ICT | **B** | Abolished legacy midday peak; effective Apr 22, 2026 | Decision 963/QD-BCT | High | **Added in audit** (confirm PDF) |
+| Boundary-hour tariff rule | `0.5 × Normal + 0.5 × Peak` for `17:00–18:00` & `22:00–23:00` (Mon–Sat) | VND/kWh | **C** | Time-proportioned weighting for half-hour boundaries on 1-h grid | Math consistency | High | **Added in audit** |
+| EVN LV rates (`≤ 1 kV`) | Normal `1,966` / Off-peak `1,274` / Peak `3,586` | VND/kWh ex-VAT | **B** | Effective Nov 1, 2026 | Decision 2892/QD-BCT | High | **Added in audit** (confirm PDF) |
+| EVN MV rates (`> 1 kV`) | Normal `1,814` / Off-peak `1,166` / Peak `3,348` | VND/kWh ex-VAT | **B** | Effective Nov 1, 2026 | Decision 2892/QD-BCT | High | **Added in audit** (confirm PDF) |
+| Voltage level base case | Provisional `LV ≤ 1 kV` (MV `> 1 kV` sensitivity) | — | **E/D** | 50-room hotel may actually use a dedicated MV transformer — **needs user decision** | Audit review | Low | **Pending user review** |
+| Holiday ToU rule | `null` | — | **E** | Check Vietnam public-holiday treatment under Decision 963/QD-BCT | MOIT text | Low | Pending Day 9 |
+| Turnkey PV & BESS CAPEX | `null` | VND/kWp, VND/kWh | **E** | Must reflect **installed turnkey** system, NOT bare module/cell price | NREL ATB / IRENA / VN refs | Low | Pending Day 3/9 |
+| Annual O&M costs | `null` | % CAPEX/yr | **E** | Separate PV and BESS O&M | Literature Day 9 | Low | Pending Day 9 |
+| Real discount rate | `null` | %/yr | **E** | Select defensible Vietnam commercial real range (low/base/high) | Finance literature Day 9 | Low | Pending Day 9 |
+| Real tariff escalation | `0.0%` base | %/yr | **D** | Constant real price base; test positive real escalation Day 10 | Economics convention | High | Retained |
+| Year-10 PV residual value | **`0%` base** (degraded straight-line sensitivity) | % | **C** | Remaining technical life ≠ market resale value; `0%` is conservative | Audit correction | Medium | **Flipped** (pending user review) |
+| Year-10 BESS residual value | `0%` base | % | **C** | Conservative; LFP near end of warranty/cycle life | Engineering judgment | High | Added in audit |

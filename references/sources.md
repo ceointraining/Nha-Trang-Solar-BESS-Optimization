@@ -1,39 +1,21 @@
-# References & Data Sources
+# Traceable Source Register (Post-Audit Baseline)
 
-**Last updated:** 2026-12-19 (Day 1)  
-*Every numerical input imported into `config/config.yaml` must have a traceable URL, effective/publication date, and retrieval date here.*
+**Last updated:** 2026-12-19 (Day 1 independent audit)  
+*Source hierarchy: (1) Official govt/legal → (2) Official data providers → (3) Manufacturer datasheets → (4) Peer-reviewed papers → (5) Established technical institutions → (6) Reputable industry reports.*
 
----
+| Source Title | Organization | Direct URL | Date / Effective | Claim / Parameter Supported | Quality Tier | Accessed? | Verification Status |
+|---|---|---|---|---|---|---|---|
+| NASA POWER Hourly Point API (`v2.10.6`) | NASA Langley Research Center | https://power.larc.nasa.gov/api/temporal/hourly/point | Probe: 2026-12-19 | Units (`Wh/m^2`, `C`, `m/s`), `fill_value=-999.0`, `time_standard=UTC`, grid `[109.197, 12.239, 52.16 m]`, 2025 start/end valid | Tier 2 (Official data provider) | **Yes** (live 2-day probe) | **Verified** (full 2025 QA Day 2) |
+| NASA POWER Hourly API Documentation | NASA LaRC | https://power.larc.nasa.gov/docs/services/api/temporal/hourly/ | Current | `time-standard=UTC` vs. default LST; API query structure | Tier 2 (Official docs) | Partial (search summary) | **Review full page Day 2** |
+| Decision No. 2892/QD-BCT (Retail Electricity Tariffs) | Vietnam MOIT / EVN | https://en.evn.com.vn/ | Issued 2026-10-31; eff. 2026-11-01 | Tourist accommodation ex-VAT rates: LV `≤ 1 kV` (`1,966 / 1,274 / 3,586`), MV `> 1 kV` (`1,814 / 1,166 / 3,348` VND/kWh) | Tier 1 (Official govt/utility) | Via web search (`en.evn.com.vn`) | **Confirm official PDF/table Day 9** |
+| Decision No. 963/QD-BCT (National ToU Time Frames) | Vietnam MOIT / EVN | https://en.evn.com.vn/ | Issued & eff. 2026-04-22 | Peak Mon–Sat `17:30–22:30` (Sun none); Off-peak `00:00–06:00` daily; Normal otherwise | Tier 1 (Official govt/utility) | Via web search (`en.evn.com.vn`) | **Confirm holiday clause PDF Day 9** |
+| Decision No. 14/2025/QD-TTg & Circular No. 60/2025/TT-BCT | Prime Minister / MOIT | Official gazette / MOIT portal (exact direct URL TBD) | 2025 | Legal retail tariff structure framework & separate tourist accommodation category | Tier 1 (Official govt) | Search summary only | **Pending direct PDF check Day 9** |
+| Circular No. 16/2014/TT-BCT *(historical baseline)* | Vietnam MOIT | Official legal archive (exact URL TBD) | 2014 (amended/superseded in part) | Historical `2,000 kWh/mo` / `25 kVA` threshold for mandatory 3-period ToU metering | Tier 1 (Legacy govt) | Search summary only | **Verify replacement in Circ. 60/2025** |
+| Decree No. 58/2025/ND-CP & Decree No. 243/2026/ND-CP *(context)* | Government of Vietnam | Official gazette (exact URL TBD) | 2025 / 2026 | Self-production/self-consumption rooftop solar context (surplus caps updated 20% → 50%) | Tier 1 (Official govt) | Search summary only | **Cite exact articles in report** |
+| Jinko Tiger Neo `JKM580N-72HL4` / LONGi Hi-MO 6 `LR5-72HTH-580M` | JinkoSolar / LONGi | https://www.jinkosolar.com/ · https://www.longi.com/ | Current series | `580 W`, `2278 × 1134 mm = 2.583 m²`, eff. `22.45–22.5%`, `γ = −0.29%/°C` | Tier 3 (Manufacturer specs) | Search summary only | **Download official PDF Day 4** |
+| Vietnam / SEA 3-Star Hotel EUI Literature | Various (HUCE, ResearchGate summaries) | https://greenview.sg/chsb-index/ · https://www.hotelfootprints.org/ | Various | Indicative 3-star range `~100–140 kWh/m²/yr`, `~7,500–9,000 kWh/room/yr`, HVAC `~50–55%` | Tier 4/5 *(secondary so far)* | **No direct PDF read yet** | **Pending primary verification Day 3** |
+| NREL Annual Technology Baseline (ATB) | NREL | https://atb.nrel.gov/ | Current | Commercial PV & BESS CAPEX / O&M benchmarks | Tier 5 (Established institution) | Bookmarked only | **Retrieve exact year/table Day 3/9** |
+| IRENA Power Generation Costs Hub | IRENA | https://www.irena.org/Costs | Current | Solar PV global/Asia cost context | Tier 5 (Established institution) | Bookmarked only | **Retrieve exact edition Day 3/9** |
+| `pvlib` Python Documentation | pvlib developers | https://pvlib-python.readthedocs.io/en/stable/user_guide/irradiance.html | `pvlib 0.16.1` installed | `haydavies` transposition, `faiman`/`sapm_cell`, `solarposition` | Tier 5 (Scientific library docs) | **Runtime-tested locally** | **Verified (`0.16.1`)** |
 
-## 1. Environmental Data (Mandatory)
-- **NASA POWER Data Access Viewer** — https://power.larc.nasa.gov/data-access-viewer/  
-  *Status:* Bookmarked; raw hourly dataset to be retrieved on Day 2.
-- **NASA POWER Hourly Temporal API Documentation** — https://power.larc.nasa.gov/docs/services/api/temporal/hourly/  
-  *Key note:* Request `time-standard=UTC` (default is LST) and check exact hour-interval convention.
-
-## 2. Electricity Tariffs & Vietnam Policy
-- **Vietnam Electricity (EVN) Official English Portal** — https://en.evn.com.vn/  
-  *Status:* **TO VERIFY LIVE** on Day 2 / Day 9 — Tourist Accommodation Establishments Time-of-Use tariff (Low Voltage ≤ 1 kV vs. Medium Voltage > 1 kV), exact ToU hours, effective decision number, and VAT treatment.
-- **Vietnam Rooftop Solar Self-Production / Self-Consumption Framework**  
-  *Context noted (to cite exact official gazette links in final report):* Decree No. 135/2024/ND-CP → replaced by Decree No. 58/2025/ND-CP → amended by Decree No. 243/2026/ND-CP (zero-export base case is conservative relative to surplus-sale provisions).
-
-## 3. Building Energy Benchmarks (Synthetic Load Model)
-- **Cornell Hotel Sustainability Benchmarking (CHSB) / Greenview** — https://greenview.sg/chsb-index/  
-  *Status:* To inspect on Day 3 for tropical/mid-size hotel kWh/occupied-room or kWh/m²/yr benchmarks.
-- **Hotel Footprints (powered by CHSB)** — https://www.hotelfootprints.org/  
-  *Status:* To inspect on Day 3.
-- **Cornell eCommons** — https://ecommons.cornell.edu/  
-  *Status:* Academic archive for published CHSB indices.
-
-## 4. Equipment Cost Benchmarks & Modeling Libraries
-- **NREL Annual Technology Baseline (ATB)** — https://atb.nrel.gov/  
-  *Status:* To inspect on Day 3 / Day 9 for commercial PV and BESS CapEx/OpEx ranges.
-- **IRENA Power Generation Costs Hub** — https://www.irena.org/Costs  
-  *Status:* To inspect for solar PV cost context.
-- **pvlib Python Documentation — Irradiance Transposition** — https://pvlib-python.readthedocs.io/en/stable/user_guide/irradiance.html
-- **pvlib Python Documentation — `ModelChain`** — https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.modelchain.ModelChain.html
-
-## 5. Equipment Datasheets (To Select)
-- **PV Module Datasheet (Tier-1 550–600 W monocrystalline)** — `TBD (Day 4)`
-- **Commercial String Inverter Datasheet** — `TBD (Day 4)`
-- **Commercial LFP (LiFePO₄) BESS Datasheet** — `TBD (Day 6)`
+*Note: Zero direct URLs have been fabricated. Items marked "search summary only" or "bookmarked only" must be opened and verified directly before citing final numbers in the technical report.*

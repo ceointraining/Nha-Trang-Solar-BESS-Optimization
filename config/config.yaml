@@ -1,85 +1,131 @@
 # NhaTrang-Solar-BESS-Optimization — Single Source of Truth Configuration
-# Values marked null are intentionally TBD until verified from official sources.
-# Every parameter is documented in documentation/assumptions.md.
+# Values marked null are intentionally Pending verification (never fabricated).
+# Full justifications, sources, and confidence ratings live in documentation/assumptions.md.
+# Status codes: A=Verified | B=Literature-supported | C=Engineering assumption |
+#               D=Scenario assumption | E=Pending verification
 
 project:
   name: "NhaTrang-Solar-BESS-Optimization"
   author: "Ame"
   study_type: "Independent techno-economic research (hypothetical 50-room hotel)"
+  stage: "Day 1 (post-audit baseline — Day 2 not started)"
 
 location:
   city: "Nha Trang"
   province: "Khanh Hoa"
   country: "Vietnam"
-  latitude: 12.2388          # ASSUMED representative central coastal Nha Trang
-  longitude: 109.1967
-  timezone: "Asia/Ho_Chi_Minh"
-  target_year: 2025          # TBD: verify completeness on NASA POWER (Day 2)
-  buffer_days: 2             # Download extra UTC days around year boundary before trimming
+  latitude: 12.2388              # C: representative central coastal Nha Trang (NOT an actual hotel)
+  longitude: 109.1967            # C: representative central coastal Nha Trang
+  nasa_returned_latitude: 12.239 # A: verified via NASA POWER API v2.10.6 probe (2026-12-19)
+  nasa_returned_longitude: 109.197 # A: verified via NASA POWER API v2.10.6 probe (2026-12-19)
+  nasa_returned_elevation_m: 52.16 # A: verified via NASA POWER API v2.10.6 probe (2026-12-19)
+  timezone: "Asia/Ho_Chi_Minh"   # A: Vietnam standard civil time (UTC+07:00, no DST)
+  target_year: 2025              # E: start/end probes valid; full 8,760-hr QA pending Day 2
+  buffer_days: 2                 # C: UTC download buffer around year boundary before trimming
 
 nasa_power:
   base_url: "https://power.larc.nasa.gov/api/temporal/hourly/point"
+  api_version_observed: "v2.10.6" # A: observed 2026-12-19
+  sources_observed: ["MERRA2", "SYN1DEG", "POWER"]
   community: "RE"
-  time_standard: "UTC"
+  time_standard: "UTC"           # A: confirmed supported by API header
+  timestamp_convention: "hour_beginning"  # B: YYYYMMDDHH covers [HH:00, HH+1:00)
+  fill_value: -999.0             # A: verified from API header
   parameters:
-    - "ALLSKY_SFC_SW_DWN"    # GHI (Global Horizontal Irradiance)
-    - "ALLSKY_SFC_SW_DNI"    # DNI (Direct Normal Irradiance)
-    - "ALLSKY_SFC_SW_DIFF"   # DHI (Diffuse Horizontal Irradiance)
-    - "T2M"                  # Air temperature at 2 m
-    - "WS10M"                # Wind speed at 10 m
+    ALLSKY_SFC_SW_DWN: "Wh/m^2"  # A: hourly irradiation (= avg W/m^2 over 1 h)
+    ALLSKY_SFC_SW_DNI: "Wh/m^2"  # A: hourly direct normal irradiation
+    ALLSKY_SFC_SW_DIFF: "Wh/m^2" # A: hourly diffuse horizontal irradiation
+    T2M: "C"                     # A: air temperature at 2 m
+    WS10M: "m/s"                 # A: wind speed at 10 m
 
 hotel:
-  rooms: 50
-  archetype: "Mid-size 3-star urban/coastal tourist hotel"
-  estimated_floors: 7
-  usable_roof_area_m2_min: 300   # ESTIMATED clear area for solar
-  usable_roof_area_m2_max: 350
+  rooms: 50                      # C: central brief scope (hypothetical)
+  archetype: "Mid-size 3-star urban/coastal tourist hotel"  # C
+  estimated_floors: 7            # C: ground + 6 guest floors
+  estimated_gfa_m2: 2200         # C: placeholder (~44 m^2/room incl. corridors/lobby)
+  gross_roof_area_m2_range: [300, 350] # C: ~GFA / 7 floors
+  roof_unavailable_fraction: 0.40      # C: setbacks, stairs, elevator, HVAC, water tanks
+  array_packing_factor: 0.80           # C: maintenance walkways & row spacing inside net zone
+  net_usable_roof_m2_mid: 195          # C: 325 * (1 - 0.40) = 195 m^2
+  max_module_area_m2_mid: 156          # C: 195 * 0.80 = 156 m^2 pure module glass
   annual_demand_kwh:
-    low: null                    # TBD Day 3 (CHSB benchmark + transparent assumptions)
-    base: null
-    high: null
+    low: null                    # E: derive on Day 3 from EUI & occupancy scenarios
+    base: null                   # E: derive on Day 3 (literature range ~100-140 kWh/m^2/yr)
+    high: null                   # E: derive on Day 3
+  load_is_synthetic: true        # A: NOT measured meter data
 
 system_rules:
-  boundary: "AC_side"
-  allow_grid_export: false       # Base case: zero export (excess curtailed)
-  allow_grid_charging: false     # Base case: PV surplus charging only
+  boundary: "AC_side"            # C: common AC building bus
+  allow_grid_export: false       # C: zero-export base case (excess curtailed)
+  allow_grid_charging: false     # C: PV surplus charging only
   allow_simultaneous_ch_dis: false
 
 pv:
-  capacity_range_kwp: [10, 20, 30, 40, 50, 60]  # Initial coarse grid (0 added for baseline)
-  dc_ac_ratio: 1.15              # ASSUMED tentative commercial ratio (confirm Day 4)
-  surface_tilt_deg: null         # TBD Day 4 (initial idea: ~12 deg)
-  surface_azimuth_deg: null      # TBD Day 4 (180 = South in pvlib convention)
-  transposition_model: "haydavies"
-  cell_temp_model: null          # TBD Day 4 (Faiman or SAPM)
-  gamma_pmax_per_c: null         # TBD Day 4 (from selected real datasheet, negative!)
-  inverter_eff: null             # TBD Day 4 (from selected real datasheet)
-  dc_loss_factor: null           # TBD Day 4 (excluding inverter loss — no double counting!)
-  assumed_lifetime_years: 25
-  annual_degradation_rate: null  # TBD Day 9 (e.g., ~0.005/yr or flat sensitivity)
+  reference_module_power_w: 580        # B: typical Tier-1 72-cell module (confirm PDF Day 4)
+  reference_module_area_m2: 2.583      # B: 2.278 m x 1.134 m (confirm PDF Day 4)
+  reference_module_eff: 0.2245         # B: ~22.45%-22.5% STC (confirm PDF Day 4)
+  gamma_pmax_per_c: -0.0029            # B: -0.29%/C (confirm exact PDF Day 4)
+  physical_roof_max_modules_mid: 60    # C: floor(156 / 2.583) = 60 modules (~34.8 kWp)
+  physical_roof_max_kwp_mid: 34.8      # C: mid-case roof limit (range ~30-41 kWp)
+  # Original brief range [10..60 kWp] exceeds mid-case 7-story roof!
+  # Recommended feasible base-case grid (PENDING USER REVIEW): [0, 5, 10, 15, 20, 25, 30, 35, 40]
+  capacity_range_kwp_brief_initial: [10, 20, 30, 40, 50, 60]
+  capacity_range_kwp_recommended: [0, 5, 10, 15, 20, 25, 30, 35, 40]
+  capacity_range_kwp_unconstrained_sensitivity: [45, 50, 55, 60]  # D: larger-roof case only
+  dc_ac_ratio: 1.15                    # C: tentative commercial ratio (confirm Day 4)
+  surface_tilt_deg: null               # E: Day 4 (initial idea: ~10-12 deg)
+  surface_azimuth_deg: null            # E: Day 4 (180 = South in pvlib convention)
+  transposition_model: "haydavies"     # C: anisotropic sky-diffuse model
+  cell_temp_model: null                # E: Day 4 (select Faiman vs. SAPM insulated/open)
+  inverter_eff: null                   # E: Day 4 (from selected inverter datasheet PDF)
+  dc_loss_factor: null                 # E: Day 4 (excludes inverter loss; no double count)
+  assumed_lifetime_years: 25           # B: typical commercial module design life
+  annual_degradation_rate: null        # E: Day 9 (e.g., 0.004-0.006/yr or flat sensitivity)
 
 bess:
-  capacity_range_kwh: [0, 20, 40, 60, 80, 100]  # Initial coarse grid (0 = PV-only)
-  duration_hours: 2.0            # P_max = E_nom / 2.0 hours (2-hr C-rate)
-  soc_min: 0.20                  # 20%
-  soc_max: 0.90                  # 90%
-  initial_soc: 0.50              # Refined by 2-pass cyclic annual condition
-  round_trip_efficiency: null    # TBD Day 6 (AC-to-AC, combined PCS + cell)
-  assumed_lifetime_years: null   # TBD Day 6/9 (from selected LFP datasheet)
+  capacity_range_kwh: [0, 20, 40, 60, 80, 100]  # D: initial coarse grid (0 = PV-only)
+  chemistry: "LFP"                     # C: standard commercial stationary storage
+  coupling: "AC_coupled"               # C: matches AC-side energy balance equation
+  duration_hours: 2.0                  # C: assumption P_max = E_nom / 2.0 h (test 4 h on Day 10)
+  soc_min: 0.20                        # C: preliminary lower bound (confirm datasheet Day 6)
+  soc_max: 0.90                        # C: preliminary upper bound (confirm datasheet Day 6)
+  usable_soc_fraction: 0.70            # C: E_usable = 0.70 * E_nom
+  initial_soc: 0.50                    # C: starting guess before cyclic annual convergence
+  cyclic_soc_tolerance_kwh: 0.1        # C: prevents free starting energy bias
+  round_trip_efficiency: null          # E: Day 6 (AC-to-AC combined PCS + cell efficiency)
+  assumed_lifetime_years: null         # E: Day 6/9 (from selected LFP datasheet PDF)
 
 economics:
-  analysis_horizon_years: 10
+  analysis_horizon_years: 10           # C: central brief scope
   currency: "VND"
-  price_framework: "real"        # Constant real VND (no mixing nominal escalation + real discount)
-  vat_included: false            # ASSUMED provisional (verify consistency across CapEx & tariff!)
-  voltage_level_base: "low_voltage_le_1kv"   # Sensitivity: "medium_voltage_gt_1kv"
-  evn_tou_rates_vnd_per_kwh:
-    normal: null                 # TBD Day 2/9 (verify live on en.evn.com.vn)
-    off_peak: null
-    peak: null
-  capex_pv_vnd_per_kwp: null     # TBD Day 3/9
-  capex_bess_vnd_per_kwh: null   # TBD Day 3/9
-  opex_pv_pct_capex_per_yr: null # TBD Day 9
-  opex_bess_pct_capex_per_yr: null
-  real_discount_rate: null       # TBD Day 9
-  pv_year10_residual_fraction: 0.60  # Straight-line (15/25) base; test 0.0 as sensitivity
+  price_framework: "real"              # C: constant real VND (no general inflation in cash flows)
+  vat_included: false                  # C: provisional ex-VAT (confirm consistency Day 9)
+  real_tariff_escalation_per_yr: 0.0   # D: base 0% real growth; test positive escalation Day 10
+  # Tariff source: Decision 2892/QD-BCT (eff. 2026-11-01, ex-VAT) & Decision 963/QD-BCT (eff. 2026-04-22)
+  tariff_decision: "2892/QD-BCT"       # B: EVN published (confirm official PDF Day 9)
+  tariff_effective_date: "2026-11-01"
+  tou_schedule_decision: "963/QD-BCT"  # B: EVN published (confirm official PDF Day 9)
+  tou_schedule_effective_date: "2026-04-22"
+  tou_windows_ict:
+    peak_mon_sat: [["17:30", "22:30"]] # B: no peak on Sunday
+    off_peak_daily: [["00:00", "06:00"]]
+    normal_mon_sat: [["06:00", "17:30"], ["22:30", "24:00"]]
+    normal_sunday: [["06:00", "24:00"]]
+  boundary_hour_weighting: "time_proportioned"  # C: 17:00 & 22:00 hours = 0.5*normal + 0.5*peak
+  voltage_level_base: "low_voltage_le_1kv"      # E/D: PENDING USER REVIEW (MV > 1 kV may fit 50-room hotel!)
+  evn_tou_rates_vnd_per_kwh_ex_vat:
+    low_voltage_le_1kv:                # B: Decision 2892/QD-BCT (ex-VAT)
+      normal: 1966
+      off_peak: 1274
+      peak: 3586
+    medium_voltage_gt_1kv:             # B: Decision 2892/QD-BCT (ex-VAT)
+      normal: 1814
+      off_peak: 1166
+      peak: 3348
+  capex_pv_vnd_per_kwp: null           # E: Day 3/9 (turnkey system CAPEX, not module-only!)
+  capex_bess_vnd_per_kwh: null         # E: Day 3/9 (installed AC-coupled system incl. PCS)
+  opex_pv_pct_capex_per_yr: null       # E: Day 9
+  opex_bess_pct_capex_per_yr: null     # E: Day 9
+  real_discount_rate: null             # E: Day 9 (low/base/high sensitivity)
+  pv_year10_residual_fraction: 0.0     # C: RECOMMENDED conservative base (PENDING USER REVIEW; test >0% sensitivity)
+  bess_year10_residual_fraction: 0.0   # C: conservative base

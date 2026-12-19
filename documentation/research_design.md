@@ -1,54 +1,59 @@
-# Research Design & Problem Formulation — Day 1
+# Research Design & Problem Formulation (Post-Audit Baseline)
 
 **Project:** `NhaTrang-Solar-BESS-Optimization`  
 **Author:** Ame  
-**Date:** 2026-12-19  
-**Status:** Day 1 Baseline (editable as verified data arrives on Days 2–9)
+**Date:** 2026-12-19 (revised after Day 1 independent technical audit)  
+**Status:** Day 1 Foundation Ready — Pending User Review Before Day 2
 
 ---
 
-## 1. Study Identity & Location
+## 1. Study Identity & Research Question
 
 - **Project type:** Independent engineering research & techno-economic modeling (NOT a construction-ready design and NOT a study of any real named hotel).
-- **Study location:** Nha Trang, Khánh Hòa Province, Vietnam
-- **Representative coordinates (proposed default):** `12.2388° N, 109.1967° E` (central coastal Nha Trang; to be documented alongside NASA POWER's actual grid-cell center on Day 2).
-- **Time zone:** `Asia/Ho_Chi_Minh` (`UTC+07:00`, no daylight saving time).
-- **Target weather year (preliminary):** `2025` (latest complete calendar year prior to December 2026 — pending completeness verification on Day 2).
+- **Central research question:**
+  > *"With Nha Trang's solar irradiance and temperature conditions, what combination of PV capacity (kWp) and battery storage capacity (kWh) best reduces grid electricity costs over 10 years for a medium-sized commercial hotel?"*
+- **Research sub-questions:**
+  1. How do Nha Trang's hourly solar irradiance and temperature conditions influence PV electricity generation?
+  2. How does the mismatch between PV generation and hotel electricity demand affect direct solar self-consumption?
+  3. How does battery storage change solar self-consumption, grid imports, and energy self-sufficiency?
+  4. What relationship exists between PV capacity, battery capacity, and 10-year lifecycle electricity costs?
+  5. Under what assumptions (especially Vietnam's evening-only peak tariff under Decision 963/QD-BCT) does battery storage become economically beneficial?
+  6. How sensitive are the optimal configuration and conclusions to demand, tariff, equipment cost, discount rate, and technical assumptions?
 
 ---
 
-## 2. Main Research Question & Sub-Questions
+## 2. Geographic Reference Point
 
-### Main Research Question
-> *"Under Nha Trang's solar irradiance and temperature conditions, what combination of solar PV capacity (kWp) and battery energy storage capacity (kWh) provides the most economically effective solution for reducing grid electricity costs over a 10-year period for a medium-sized commercial hotel?"*
-
-### Research Sub-Questions
-1. How do Nha Trang's hourly solar irradiance and temperature conditions influence solar PV electricity generation?
-2. How does the mismatch between PV generation and building electricity demand affect the amount of solar electricity consumed directly?
-3. How does battery storage change solar self-consumption, grid electricity imports, and energy self-sufficiency?
-4. What relationship exists between PV capacity, battery capacity, and lifecycle electricity costs?
-5. Under what assumptions does adding battery storage become economically beneficial?
-6. How sensitive are the optimal system configuration and economic conclusions to changes in building demand, electricity tariffs, equipment costs, and technical assumptions?
+- **Location:** Central Nha Trang, Khánh Hòa Province, Vietnam.
+- **Representative coordinates (engineering assumption — NOT a real hotel):** `12.2388° N, 109.1967° E`.
+- **NASA POWER API returned grid point (verified probe, 2026-12-19):** `12.239° N, 109.197° E`, elevation `52.16 m`.
+- **Civil time zone:** `Asia/Ho_Chi_Minh` (`UTC+07:00`, no DST).
+- **Weather year:** `2025` (provisional — start/end probes valid; full 8,760-hr completeness check scheduled for Day 2).
 
 ---
 
-## 3. Building Scenario & Physical Feasibility Check
+## 3. Hypothetical Building Scenario & Physical Rooftop Check
 
-- **Scenario:** Hypothetical 50-room, mid-size tourist accommodation building (representative 3-star urban/coastal hotel).
-- **Preliminary geometry (assumed, for plausibility check):**
-  - ~7 floors (ground floor reception/lobby/restaurant + 6 guest floors)
-  - Estimated gross floor area: ~2,000 m² *(placeholder assumption — refined on Day 3 alongside CHSB benchmarks)*
-  - Estimated total roof area: ~350–400 m²
-  - Estimated usable clear roof area for PV (after chillers, water tanks, elevator room, walkways): **~300–350 m²**
-- **Preliminary PV capacity sanity check:**
-  - Modern commercial rooftop solar needs roughly **5.0–6.0 m² per kWp** (including row spacing and walkways).
-  - So `300–350 m²` can physically host roughly **50–70 kWp**, which supports testing the brief's initial **10–60 kWp** range as physically plausible *(we will double-check against exact selected module dimensions on Day 4).*
+- **Building:** Hypothetical 50-room, mid-size 3-star urban/coastal hotel (~7 floors: lobby/common + 6 guest floors; illustrative GFA `~2,200 m²`).
+- **Core electricity-using systems (conceptual scope):** HVAC/cooling (dominant load in tropical climate), guest-room plug loads & minibars, kitchen/refrigeration/laundry, vertical transport (elevators), lighting, water heating/pumps.
+- **Corrected rooftop area cascade (audit fix — distinguishing gross vs. usable vs. module area):**
+
+| Layer | Calculation / Rationale | Value |
+|---|---|---|
+| 1. **Gross rooftop area** | `~2,200 m² GFA ÷ 7 floors` | `300–350 m²` (mid: `325 m²`) |
+| 2. **Net usable PV layout zone** | Deduct `~40%` for parapets, stair/elevator overrun, HVAC condensers, water tanks | `180–210 m²` (mid: `195 m²`) |
+| 3. **Actual module-covered glass area** | Apply `~80%` packing factor for walkways & row spacing | `144–168 m²` (mid: `156 m²`) |
+| 4. **Reference Tier-1 module** | 580 W (`2.278 × 1.134 m = 2.583 m²`, ~22.45–22.5% eff.) *(confirm PDF Day 4)* | `2.583 m² / module` |
+| 5. **Max physically feasible DC capacity** | `floor(module_area / 2.583) × 0.580 kWp` | **`31.9–37.7 kWp`** (mid: **`34.8 kWp`**; upper generous layout ~`40 kWp`) |
+| 6. **Max inverter AC rating** | At tentative `DC/AC = 1.15` | `~30.3 kW AC` (mid) |
+
+> **Audit conclusion:** A `60 kWp` installation needs `~267 m²` of *pure module glass* (`~550–600 m²` gross roof), exceeding a typical 7-story 50-room hotel roof. Base-case optimization should therefore be constrained to **`0–40 kWp`** *(pending user review to adjust the brief's initial `10–60 kWp` range)*, with `45–60 kWp` clearly separated as an **unconstrained/larger-roof sensitivity scenario**.
 
 ---
 
-## 4. System Boundary & Architecture (AC-Side Convention)
+## 4. System Boundary & Scenarios (AC-Side Convention)
 
-All energy comparisons happen at a **single common AC-side building bus**. This avoids mixing DC solar power with AC building demand.
+All energy flows are evaluated at a **single common AC-side building bus** so DC PV power is never mixed with AC load.
 
 ```mermaid
 flowchart LR
@@ -56,83 +61,33 @@ flowchart LR
     PV --> INV["PV Inverter\n(DC→AC Efficiency + Clipping)"]
     INV -->|"E_pv (kWh AC)"| BUS(("Common AC-Side\nBuilding Energy Boundary"))
     GRID["Utility Grid\n(EVN Tourist Accomm. ToU)"] -->|"E_grid (kWh AC)\n(Import Only)"| BUS
-    BESS["BESS\n(LiFePO₄, AC-Coupled)\nSOC: 20%–90% | 2-hr C-rate"] -->|"E_dis (kWh AC)"| BUS
+    BESS["BESS\n(AC-Coupled LFP)\nSOC: 20%–90% | 2-hr C-rate"] -->|"E_dis (kWh AC)"| BUS
     BUS -->|"E_ch (kWh AC)\n(PV Surplus Only)"| BESS
     BUS -->|"E_load (kWh AC)"| HOTEL["50-Room Hotel Load\n(Synthetic Hourly Profile)"]
-    BUS -->|"E_curt (kWh AC)"| CURT["Curtailed Surplus Solar\n(Zero Export in Base Case)"]
+    BUS -->|"E_curt (kWh AC)"| CURT["Curtailed Surplus Solar\n(Zero Export Base Case)"]
 ```
 
-### Base-Case Operating Rules
-1. PV generation supplies hotel demand first.
-2. Surplus PV charges the battery (up to `P_max_ch` and `SOC_max`).
-3. Remaining surplus PV is **curtailed** (`E_export = 0` in the base case).
-4. When PV < load, the battery discharges (up to `P_max_dis` and `SOC_min`).
-5. The EVN grid supplies any remaining deficit.
-6. **Prohibited in base case:** grid export, grid-to-battery charging, simultaneous charging and discharging, and independent arbitrage.
-
-### Hourly Energy Balance Equation (Every Hour `t`)
-At the common AC-side boundary (in kWh per 1-hour step):
-
+### Hourly AC-Side Energy Balance (Every Hour `t`)
 `E_pv,t + E_grid,t + E_dis,t = E_load,t + E_ch,t + E_curt,t`
 
-*(Battery conversion losses are already reflected inside the battery SOC equation between `E_ch` entering and `E_dis` leaving — never subtracted a second time.)*
+### Base-Case Operating Rules & Exclusions
+1. PV serves building demand first.
+2. Excess PV charges BESS up to `P_max_ch` and `SOC_max`.
+3. Remaining excess PV is **curtailed** (`E_export = 0`).
+4. When PV < load, BESS discharges up to `P_max_dis` and `SOC_min`.
+5. Grid supplies any remaining deficit.
+6. **Excluded from base case:** grid export/compensation (noted as future work relative to Decree 58/2025 & 243/2026), grid-to-battery charging, simultaneous charge/discharge, and kW demand-charge shaving (unless verified applicable).
 
-### Three Required Comparison Scenarios
-| Scenario | PV Installed | BESS Installed | Role |
+### Three Comparable Scenarios (Identical Load, Tariff, Horizon, & Financial Rules)
+| Scenario | PV Capacity | BESS Capacity | Analytical Purpose |
 |---|---|---|---|
-| **A — Grid-only** | 0 kWp | 0 kWh | Reference baseline |
-| **B — PV-only** | `P_pv > 0` kWp | 0 kWh | Measures pure solar contribution |
-| **C — PV + BESS** | `P_pv > 0` kWp | `E_bess > 0` kWh | Measures incremental battery contribution |
+| **A — Grid-only** | `0 kWp` | `0 kWh` | Reference baseline |
+| **B — PV-only** | `P_pv > 0` | `0 kWh` | Isolates standalone solar impact |
+| **C — PV + BESS** | `P_pv > 0` | `E_bess > 0` | Isolates incremental battery impact |
 
 ---
 
-## 5. Design Variables & Search Ranges
+## 5. Evaluation Horizon & Scope Boundaries
 
-| Variable | Symbol | Unit | Initial Search Range | Notes |
-|---|---|---|---|---|
-| PV installed DC capacity | `P_pv` | kWp | `10 – 60` (plus `0` baseline) | Coarse step first (e.g., 10 kWp), then refine around optimum |
-| Battery nominal energy capacity | `E_bess` | kWh | `0 – 100` | Always includes `0` (PV-only); power rating `P_max = E_bess / 2` kW |
-
----
-
-## 6. Key Technical & Economic Metrics
-
-| Metric | Plain Meaning | Formula (Annual) |
-|---|---|---|
-| **Annual PV generation** | Total usable AC solar electricity made | `Σ E_pv,t` (kWh/yr) |
-| **Annual grid imports** | Total electricity bought from EVN | `Σ E_grid,t` (kWh/yr) |
-| **Annual curtailed energy** | Excess solar wasted (zero-export limit) | `Σ E_curt,t` (kWh/yr) |
-| **Solar Self-Consumption Ratio (SCR)** | Share of *solar generated* that stayed on site | `(Σ E_pv,t − Σ E_curt,t) / Σ E_pv,t` |
-| **Energy Self-Sufficiency Ratio (SSR)** | Share of *hotel demand* met without the grid | `1 − (Σ E_grid,t / Σ E_load,t)` |
-| **Grid Dependency** | Share of *hotel demand* still bought from EVN | `Σ E_grid,t / Σ E_load,t` |
-| **Battery Round-Trip Losses** | Energy lost as heat inside battery/PCS | `Σ E_ch,t − Σ E_dis,t` (adjusted for ΔE_stored) |
-| **10-Year Net Present Cost (NPC)** | Total discounted 10-yr cost *(minimize!)* | `CAPEX_0 + PV(OPEX) + PV(Replacements) − PV(Residual)` |
-| **Net Present Savings (NPS)** | Money saved vs. Grid-only *(> 0 is good!)* | `NPC_grid_only − NPC_system` |
-| **Simple / Discounted Payback** | Years to earn back upfront cost | Cumulative savings ≥ CAPEX (reported honestly if > 10 yr) |
-
-> **Remember the difference:**  
-> - **SCR** asks: *"Out of the solar I made, how much did I actually use?"*  
-> - **SSR** asks: *"Out of the electricity my hotel needed, how much came from my own solar + battery?"*
-
----
-
-## 7. Major Uncertainties to Watch & Test
-
-1. **Hotel demand level & hourly shape** (biggest driver of self-consumption — tested via Low / Base / High load scenarios).
-2. **EVN tourist accommodation tariff & voltage level** (Low Voltage ≤ 1 kV vs. Medium Voltage > 1 kV, plus rate escalations).
-3. **Equipment CapEx** (PV VND/kWp and BESS VND/kWh, especially over a 10-year horizon).
-4. **Discount rate** (changes how strongly future electricity savings count today).
-5. **Battery efficiency & power duration** (round-trip efficiency and 2-hr vs. 4-hr C-rate).
-6. **Year-10 PV residual value** (since PV panels last ~25 years, ignoring residual value penalizes PV heavily inside a 10-year window).
-7. **Weather-year variability & NASA POWER grid resolution** (coarse satellite/reanalysis grid over coastal Nha Trang).
-
----
-
-## 8. Day 1 Acceptance Criteria Check
-- [x] Research question and 6 sub-questions formalized
-- [x] Study location, coordinates, and time zone defined
-- [x] Hypothetical 50-room hotel scenario & roof-area check documented
-- [x] AC-side system boundary & energy balance equation specified
-- [x] Primary design variables, scenarios A/B/C, and metrics defined
-- [x] Initial assumptions register (`assumptions.md`) & uncertainties documented
-- [ ] Ame confirms or adjusts the 6 proposed defaults in `config/config.yaml`
+- **Economic horizon:** `10 years` (constant real VND; Year-10 residual value conservatively recommended at `0%`, with degraded straight-line sensitivity).
+- **Explicit non-claims:** Not a bankable feasibility study, not measured hotel consumption data, and not a claim of continuous mathematical global optimality (discrete grid search reports the best *tested* candidate).
