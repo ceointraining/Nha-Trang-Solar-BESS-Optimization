@@ -8,7 +8,11 @@ project:
   name: "NhaTrang-Solar-BESS-Optimization"
   author: "Ame"
   study_type: "Independent techno-economic research (hypothetical 50-room hotel)"
-  stage: "Day 1 (post-audit baseline — Day 2 not started)"
+  stage: "Day 1 (post-audit round 2 baseline — Day 2 not started)"
+  # Temporal framing: PROSPECTIVE 10-year investment analysis (Years 1-10 = 2027-2036)
+  # evaluated using currently enacted late-2026 tariffs and latest complete weather year (2025)
+  # strictly as a repeatable historical climate proxy — NOT a back-cast of 2025's actual bill!
+  analysis_framing: "prospective_2027_2036_using_2025_weather_proxy"
 
 location:
   city: "Nha Trang"
@@ -45,9 +49,10 @@ hotel:
   estimated_gfa_m2: 2200         # C: placeholder (~44 m^2/room incl. corridors/lobby)
   gross_roof_area_m2_range: [300, 350] # C: ~GFA / 7 floors
   roof_unavailable_fraction: 0.40      # C: setbacks, stairs, elevator, HVAC, water tanks
-  array_packing_factor: 0.80           # C: maintenance walkways & row spacing inside net zone
-  net_usable_roof_m2_mid: 195          # C: 325 * (1 - 0.40) = 195 m^2
-  max_module_area_m2_mid: 156          # C: 195 * 0.80 = 156 m^2 pure module glass
+  array_packing_factor_gcr: 0.78       # C: Dec 21 09:00 ICT shadow-free limit at 12 deg tilt (0.70 w/ walkways)
+  array_packing_factor_conservative: 0.70 # C: extra allowance for inter-row maintenance walkways
+  net_usable_roof_m2_mid: 195.0        # C: 325 * (1 - 0.40) = 195.0 m^2
+  max_module_area_m2_mid: 152.1        # C: 195.0 * 0.78 = 152.1 m^2 pure module glass (136.5 m^2 @ 0.70)
   annual_demand_kwh:
     low: null                    # E: derive on Day 3 from EUI & occupancy scenarios
     base: null                   # E: derive on Day 3 (literature range ~100-140 kWh/m^2/yr)
@@ -65,13 +70,14 @@ pv:
   reference_module_area_m2: 2.583      # B: 2.278 m x 1.134 m (confirm PDF Day 4)
   reference_module_eff: 0.2245         # B: ~22.45%-22.5% STC (confirm PDF Day 4)
   gamma_pmax_per_c: -0.0029            # B: -0.29%/C (confirm exact PDF Day 4)
-  physical_roof_max_modules_mid: 60    # C: floor(156 / 2.583) = 60 modules (~34.8 kWp)
-  physical_roof_max_kwp_mid: 34.8      # C: mid-case roof limit (range ~30-41 kWp)
-  # Original brief range [10..60 kWp] exceeds mid-case 7-story roof!
-  # Recommended feasible base-case grid (PENDING USER REVIEW): [0, 5, 10, 15, 20, 25, 30, 35, 40]
+  physical_roof_max_modules_mid: 58    # C: floor(152.1 / 2.5833) = 58 modules (52 @ 0.70 GCR)
+  physical_roof_max_kwp_mid: 33.64     # C: 58 * 0.580 kWp (range: 27.8 conservative .. 36.5 upper)
+  physical_roof_max_kwp_range: [27.8, 36.5]
+  # Original brief range [10..60 kWp] exceeds mid-case 7-story roof (33.64 kWp)!
+  # Strictly feasible base grid (<= 33.64 kWp, PENDING USER REVIEW):
   capacity_range_kwp_brief_initial: [10, 20, 30, 40, 50, 60]
-  capacity_range_kwp_recommended: [0, 5, 10, 15, 20, 25, 30, 35, 40]
-  capacity_range_kwp_unconstrained_sensitivity: [45, 50, 55, 60]  # D: larger-roof case only
+  capacity_range_kwp_recommended: [0, 5, 10, 15, 20, 25, 30, 33.64]
+  capacity_range_kwp_unconstrained_sensitivity: [40, 45, 50, 55, 60]  # D: requires larger roof (~390-600 m^2 gross)
   dc_ac_ratio: 1.15                    # C: tentative commercial ratio (confirm Day 4)
   surface_tilt_deg: null               # E: Day 4 (initial idea: ~10-12 deg)
   surface_azimuth_deg: null            # E: Day 4 (180 = South in pvlib convention)
@@ -80,6 +86,7 @@ pv:
   inverter_eff: null                   # E: Day 4 (from selected inverter datasheet PDF)
   dc_loss_factor: null                 # E: Day 4 (excludes inverter loss; no double count)
   assumed_lifetime_years: 25           # B: typical commercial module design life
+  inverter_lifetime_years: null        # E: Day 4/9 (typical string inverter 10-15 yr; check Year-10 replacement!)
   annual_degradation_rate: null        # E: Day 9 (e.g., 0.004-0.006/yr or flat sensitivity)
 
 bess:
@@ -92,6 +99,7 @@ bess:
   usable_soc_fraction: 0.70            # C: E_usable = 0.70 * E_nom
   initial_soc: 0.50                    # C: starting guess before cyclic annual convergence
   cyclic_soc_tolerance_kwh: 0.1        # C: prevents free starting energy bias
+  cyclic_max_iter: 10                  # C: iterate until convergence (do not assume 2 passes suffices!)
   round_trip_efficiency: null          # E: Day 6 (AC-to-AC combined PCS + cell efficiency)
   assumed_lifetime_years: null         # E: Day 6/9 (from selected LFP datasheet PDF)
 
@@ -111,8 +119,9 @@ economics:
     off_peak_daily: [["00:00", "06:00"]]
     normal_mon_sat: [["06:00", "17:30"], ["22:30", "24:00"]]
     normal_sunday: [["06:00", "24:00"]]
-  boundary_hour_weighting: "time_proportioned"  # C: 17:00 & 22:00 hours = 0.5*normal + 0.5*peak
-  voltage_level_base: "low_voltage_le_1kv"      # E/D: PENDING USER REVIEW (MV > 1 kV may fit 50-room hotel!)
+  boundary_hour_weighting: "time_proportioned"  # C: Mon-Sat 17:00 & 22:00 = 0.5*normal + 0.5*peak (1-h approx.)
+  public_holidays_rule: null                    # E: verify Decision 963/QD-BCT holiday handling on Day 9
+  voltage_level_base: "low_voltage_le_1kv"      # E/D: PENDING USER REVIEW (MV > 1 kV recommended for 50-room hotel!)
   evn_tou_rates_vnd_per_kwh_ex_vat:
     low_voltage_le_1kv:                # B: Decision 2892/QD-BCT (ex-VAT)
       normal: 1966

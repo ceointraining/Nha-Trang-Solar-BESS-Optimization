@@ -1,0 +1,135 @@
+{
+  "status": "PROVISIONAL_WP2",
+  "location": "Nha Trang",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "target_year": 2025,
+  "records": 8760,
+  "reference_dc_capacity_kwp": 1.0,
+  "dc_ac_ratio": 1.15,
+  "inverter_ac_limit_kw": 0.8695652173913044,
+  "annual_poa_irradiation_kwh_m2": 1689.1653517,
+  "annual_gross_dc_energy_kwh": 1619.908065,
+  "annual_dc_loss_energy_kwh": 161.990819,
+  "annual_net_dc_energy_kwh": 1457.9173,
+  "annual_ac_energy_kwh": 1393.48713,
+  "gross_dc_specific_yield_kwh_per_kwp": 1619.908065,
+  "net_dc_specific_yield_kwh_per_kwp": 1457.9173,
+  "ac_specific_yield_kwh_per_kwp": 1393.48713,
+  "peak_gross_dc_kw": 1.278833,
+  "peak_net_dc_kw": 1.15095,
+  "peak_ac_kw": 0.869565,
+  "estimated_ac_cap_intervals": 16,
+  "nighttime_intervals_checked": 3992,
+  "nighttime_max_gross_dc_kw": 0.0,
+  "nighttime_max_ac_kw": 0.0,
+  "monthly_summary": [
+    {
+      "month": 1,
+      "poa_irradiation_kwh_m2": 123.3226312,
+      "gross_dc_energy_kwh": 121.51774199999998,
+      "dc_loss_energy_kwh": 12.151784000000001,
+      "net_dc_energy_kwh": 109.36598900000001,
+      "ac_energy_kwh": 104.509183,
+      "peak_ac_kw": 0.833151
+    },
+    {
+      "month": 2,
+      "poa_irradiation_kwh_m2": 104.9626556,
+      "gross_dc_energy_kwh": 102.93361200000001,
+      "dc_loss_energy_kwh": 10.293356,
+      "net_dc_energy_kwh": 92.640256,
+      "ac_energy_kwh": 88.354973,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 3,
+      "poa_irradiation_kwh_m2": 152.20123960000004,
+      "gross_dc_energy_kwh": 145.473657,
+      "dc_loss_energy_kwh": 14.54737,
+      "net_dc_energy_kwh": 130.92628200000001,
+      "ac_energy_kwh": 125.16377700000001,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 4,
+      "poa_irradiation_kwh_m2": 173.6172956,
+      "gross_dc_energy_kwh": 165.273329,
+      "dc_loss_energy_kwh": 16.527332,
+      "net_dc_energy_kwh": 148.745997,
+      "ac_energy_kwh": 142.54196299999998,
+      "peak_ac_kw": 0.804641
+    },
+    {
+      "month": 5,
+      "poa_irradiation_kwh_m2": 161.7057774,
+      "gross_dc_energy_kwh": 153.349368,
+      "dc_loss_energy_kwh": 15.334942999999999,
+      "net_dc_energy_kwh": 138.014445,
+      "ac_energy_kwh": 132.09438799999998,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 6,
+      "poa_irradiation_kwh_m2": 152.565814,
+      "gross_dc_energy_kwh": 145.244083,
+      "dc_loss_energy_kwh": 14.524403,
+      "net_dc_energy_kwh": 130.719674,
+      "ac_energy_kwh": 124.795612,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 7,
+      "poa_irradiation_kwh_m2": 151.44856220000003,
+      "gross_dc_energy_kwh": 144.921322,
+      "dc_loss_energy_kwh": 14.492137,
+      "net_dc_energy_kwh": 130.429202,
+      "ac_energy_kwh": 124.84101099999998,
+      "peak_ac_kw": 0.857346
+    },
+    {
+      "month": 8,
+      "poa_irradiation_kwh_m2": 168.8312002,
+      "gross_dc_energy_kwh": 159.815521,
+      "dc_loss_energy_kwh": 15.981558,
+      "net_dc_energy_kwh": 143.83396199999999,
+      "ac_energy_kwh": 137.534505,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 9,
+      "poa_irradiation_kwh_m2": 149.2921469,
+      "gross_dc_energy_kwh": 141.432379,
+      "dc_loss_energy_kwh": 14.143238,
+      "net_dc_energy_kwh": 127.28914300000001,
+      "ac_energy_kwh": 121.75009700000001,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 10,
+      "poa_irradiation_kwh_m2": 131.07500539999998,
+      "gross_dc_energy_kwh": 125.237214,
+      "dc_loss_energy_kwh": 12.523721,
+      "net_dc_energy_kwh": 112.713494,
+      "ac_energy_kwh": 107.422191,
+      "peak_ac_kw": 0.869565
+    },
+    {
+      "month": 11,
+      "poa_irradiation_kwh_m2": 98.18399449999998,
+      "gross_dc_energy_kwh": 95.39306,
+      "dc_loss_energy_kwh": 9.539308,
+      "net_dc_energy_kwh": 85.853759,
+      "ac_energy_kwh": 81.875021,
+      "peak_ac_kw": 0.73412
+    },
+    {
+      "month": 12,
+      "poa_irradiation_kwh_m2": 121.9590291,
+      "gross_dc_energy_kwh": 119.316778,
+      "dc_loss_energy_kwh": 11.931669,
+      "net_dc_energy_kwh": 107.385097,
+      "ac_energy_kwh": 102.604409,
+      "peak_ac_kw": 0.869565
+    }
+  ]
+}

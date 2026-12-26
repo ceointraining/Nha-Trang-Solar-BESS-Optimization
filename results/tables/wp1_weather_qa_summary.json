@@ -1,0 +1,301 @@
+{
+  "status": "PASS",
+  "source_raw_file": "data/raw/nasa_power_nhatrang_2025_raw.json",
+  "source_raw_sha256": "97a232b5adc4798f61543a52da6a2f13e4b256a0552dc6c434234ba31fe98b52",
+  "output_clean_file": "data/processed/weather_nhatrang_2025.csv",
+  "output_qa_file": "results/tables/wp1_weather_qa_summary.json",
+  "target_year": 2025,
+  "local_timezone": "Asia/Ho_Chi_Minh",
+  "raw_time_standard": "UTC",
+  "raw_fill_value": -999.0,
+  "raw_metadata": {
+    "raw_row_count": 8856,
+    "raw_first_timestamp_utc": "2024-12-30T00:00:00+00:00",
+    "raw_last_timestamp_utc": "2026-01-02T23:00:00+00:00",
+    "raw_duplicate_timestamps": 0,
+    "raw_missing_hourly_timestamps": 0,
+    "raw_hourly_continuity": true,
+    "parameter_record_counts": {
+      "ALLSKY_SFC_SW_DWN": 8856,
+      "ALLSKY_SFC_SW_DNI": 8856,
+      "ALLSKY_SFC_SW_DIFF": 8856,
+      "T2M": 8856,
+      "WS10M": 8856
+    },
+    "parameter_timestamp_sets_match": true
+  },
+  "fill_counts_raw_all": {
+    "ghi": 0,
+    "dni": 0,
+    "dhi": 0,
+    "temp_air": 0,
+    "wind_speed": 0
+  },
+  "fill_counts_2025": {
+    "ghi": 0,
+    "dni": 0,
+    "dhi": 0,
+    "temp_air": 0,
+    "wind_speed": 0
+  },
+  "nan_counts_2025": {
+    "ghi": 0,
+    "dni": 0,
+    "dhi": 0,
+    "temp_air": 0,
+    "wind_speed": 0
+  },
+  "clean_rows": 8760,
+  "expected_rows": 8760,
+  "first_timestamp_local": "2025-01-01 00:00:00+07:00",
+  "last_timestamp_local": "2025-12-31 23:00:00+07:00",
+  "first_timestamp_utc": "2024-12-31T17:00:00Z",
+  "last_timestamp_utc": "2025-12-31T16:00:00Z",
+  "missing_timestamps_count": 0,
+  "extra_timestamps_count": 0,
+  "duplicate_timestamps_count": 0,
+  "non_hourly_steps_count": 0,
+  "negative_value_counts": {
+    "ghi": 0,
+    "dni": 0,
+    "dhi": 0,
+    "wind_speed": 0
+  },
+  "extreme_value_checks": {
+    "ghi_gt_1361": 0,
+    "dni_gt_1361": 0,
+    "dhi_gt_1000": 0,
+    "temp_lt_12": 0,
+    "temp_gt_42": 0,
+    "wind_gt_35": 0
+  },
+  "nighttime_checks_midpoint": {
+    "night_hours_elev_lt_minus2": 4249,
+    "night_ghi_gt_0": 37,
+    "night_dni_gt_0": 22,
+    "night_dhi_gt_0": 37
+  },
+  "timestamp_convention_closure_test": {
+    "candidates": {
+      "hour_ending_minus30m": {
+        "offset_minutes": -30,
+        "n_closure_hours": 3858,
+        "mae_wh_m2": 68.371,
+        "rmse_wh_m2": 87.917,
+        "mbe_wh_m2": 30.868,
+        "night_nonzero_ghi_count": 392,
+        "night_max_ghi_wh_m2": 132.75
+      },
+      "instantaneous_0m": {
+        "offset_minutes": 0,
+        "n_closure_hours": 3874,
+        "mae_wh_m2": 54.458,
+        "rmse_wh_m2": 73.983,
+        "mbe_wh_m2": 25.912,
+        "night_nonzero_ghi_count": 270,
+        "night_max_ghi_wh_m2": 41.67
+      },
+      "hour_beginning_plus30m": {
+        "offset_minutes": 30,
+        "n_closure_hours": 3858,
+        "mae_wh_m2": 46.512,
+        "rmse_wh_m2": 67.645,
+        "mbe_wh_m2": 23.898,
+        "night_nonzero_ghi_count": 37,
+        "night_max_ghi_wh_m2": 4.8
+      }
+    },
+    "lowest_mae_candidate": "hour_beginning_plus30m",
+    "interpretation": "Diagnostic comparison only. Lowest MAE does not prove the NASA POWER timestamp convention."
+  },
+  "annual_statistics": {
+    "ghi": {
+      "count": 8760,
+      "min": 0.0,
+      "mean": 202.231,
+      "max": 1015.25,
+      "p95": 792.782,
+      "annual_sum_kwh_m2": 1771.54,
+      "daily_mean_kwh_m2": 4.854
+    },
+    "dni": {
+      "count": 8760,
+      "min": 0.0,
+      "mean": 136.149,
+      "max": 1169.01,
+      "p95": 611.14,
+      "annual_sum_kwh_m2": 1192.66,
+      "daily_mean_kwh_m2": 3.268
+    },
+    "dhi": {
+      "count": 8760,
+      "min": 0.0,
+      "mean": 93.647,
+      "max": 501.69,
+      "p95": 332.371,
+      "annual_sum_kwh_m2": 820.35,
+      "daily_mean_kwh_m2": 2.248
+    },
+    "temp_air": {
+      "count": 8760,
+      "min": 20.8,
+      "mean": 26.676,
+      "max": 30.93,
+      "p95": 29.33
+    },
+    "wind_speed": {
+      "count": 8760,
+      "min": 0.1,
+      "mean": 5.318,
+      "max": 15.02,
+      "p95": 10.56
+    }
+  },
+  "monthly_summary": {
+    "1": {
+      "hours": 744,
+      "ghi_kwh_m2": 116.79,
+      "dni_kwh_m2": 93.12,
+      "dhi_kwh_m2": 55.41,
+      "temp_mean_c": 23.15,
+      "temp_max_c": 25.56,
+      "wind_mean_ms": 9.15
+    },
+    "2": {
+      "hours": 672,
+      "ghi_kwh_m2": 107.32,
+      "dni_kwh_m2": 74.68,
+      "dhi_kwh_m2": 50.18,
+      "temp_mean_c": 24.08,
+      "temp_max_c": 26.54,
+      "wind_mean_ms": 7.61
+    },
+    "3": {
+      "hours": 744,
+      "ghi_kwh_m2": 156.45,
+      "dni_kwh_m2": 122.34,
+      "dhi_kwh_m2": 60.4,
+      "temp_mean_c": 25.66,
+      "temp_max_c": 28.34,
+      "wind_mean_ms": 5.63
+    },
+    "4": {
+      "hours": 720,
+      "ghi_kwh_m2": 184.55,
+      "dni_kwh_m2": 143.21,
+      "dhi_kwh_m2": 69.05,
+      "temp_mean_c": 26.74,
+      "temp_max_c": 30.27,
+      "wind_mean_ms": 4.21
+    },
+    "5": {
+      "hours": 744,
+      "ghi_kwh_m2": 181.5,
+      "dni_kwh_m2": 121.78,
+      "dhi_kwh_m2": 77.59,
+      "temp_mean_c": 28.53,
+      "temp_max_c": 30.93,
+      "wind_mean_ms": 3.06
+    },
+    "6": {
+      "hours": 720,
+      "ghi_kwh_m2": 168.1,
+      "dni_kwh_m2": 104.25,
+      "dhi_kwh_m2": 81.24,
+      "temp_mean_c": 28.38,
+      "temp_max_c": 30.78,
+      "wind_mean_ms": 4.09
+    },
+    "7": {
+      "hours": 744,
+      "ghi_kwh_m2": 171.96,
+      "dni_kwh_m2": 97.36,
+      "dhi_kwh_m2": 83.25,
+      "temp_mean_c": 28.23,
+      "temp_max_c": 30.38,
+      "wind_mean_ms": 4.47
+    },
+    "8": {
+      "hours": 744,
+      "ghi_kwh_m2": 182.02,
+      "dni_kwh_m2": 107.27,
+      "dhi_kwh_m2": 89.47,
+      "temp_mean_c": 27.98,
+      "temp_max_c": 30.72,
+      "wind_mean_ms": 3.56
+    },
+    "9": {
+      "hours": 720,
+      "ghi_kwh_m2": 160.53,
+      "dni_kwh_m2": 87.85,
+      "dhi_kwh_m2": 81.52,
+      "temp_mean_c": 28.21,
+      "temp_max_c": 30.15,
+      "wind_mean_ms": 3.25
+    },
+    "10": {
+      "hours": 744,
+      "ghi_kwh_m2": 132.49,
+      "dni_kwh_m2": 85.35,
+      "dhi_kwh_m2": 65.85,
+      "temp_mean_c": 27.66,
+      "temp_max_c": 30.13,
+      "wind_mean_ms": 4.35
+    },
+    "11": {
+      "hours": 720,
+      "ghi_kwh_m2": 99.85,
+      "dni_kwh_m2": 56.84,
+      "dhi_kwh_m2": 55.76,
+      "temp_mean_c": 26.2,
+      "temp_max_c": 28.29,
+      "wind_mean_ms": 7.04
+    },
+    "12": {
+      "hours": 744,
+      "ghi_kwh_m2": 109.97,
+      "dni_kwh_m2": 98.61,
+      "dhi_kwh_m2": 50.64,
+      "temp_mean_c": 25.12,
+      "temp_max_c": 27.22,
+      "wind_mean_ms": 7.55
+    }
+  },
+  "units": {
+    "ghi": "Wh/m^2 per 1-hour interval",
+    "dni": "Wh/m^2 per 1-hour interval",
+    "dhi": "Wh/m^2 per 1-hour interval",
+    "temp_air": "C",
+    "wind_speed": "m/s"
+  },
+  "transformations_applied": [
+    "Parsed raw YYYYMMDDHH keys as UTC timestamps.",
+    "Preserved original UTC timestamps in timestamp_utc.",
+    "Converted UTC index to Asia/Ho_Chi_Minh.",
+    "Trimmed to local calendar year 2025.",
+    "Replaced fill value -999.0 with NaN.",
+    "Did not interpolate missing observations.",
+    "Did not apply unit scaling.",
+    "Validated raw parameter timestamp alignment and hourly continuity.",
+    "Validated complete local-year hourly coverage.",
+    "Used irradiance closure as a diagnostic, not proof of timestamp convention."
+  ],
+  "validation": {
+    "raw_parameter_timestamp_sets_match": true,
+    "raw_hourly_continuity": true,
+    "raw_duplicate_timestamps": 0,
+    "local_year_complete": true,
+    "expected_hour_count": 8760,
+    "actual_hour_count": 8760,
+    "no_missing_weather_values": true,
+    "no_negative_irradiance_or_wind": true,
+    "utc_local_timestamp_alignment": true,
+    "hourly_continuity": true
+  },
+  "limitations": [
+    "NASA POWER gridded data are not on-site measurements.",
+    "Irradiance closure is approximate and cannot independently prove timestamp convention.",
+    "Extreme-value checks are diagnostic; values are not automatically clipped or removed.",
+    "No interpolation or gap-filling was performed."
+  ]
+}

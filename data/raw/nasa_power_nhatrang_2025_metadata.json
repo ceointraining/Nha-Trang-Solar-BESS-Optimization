@@ -1,0 +1,76 @@
+{
+  "retrieved_at_utc": "2026-12-19T07:32:08.972378+00:00",
+  "request_url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN%2CALLSKY_SFC_SW_DNI%2CALLSKY_SFC_SW_DIFF%2CT2M%2CWS10M&community=RE&longitude=109.1967&latitude=12.2388&start=20241230&end=20260102&format=JSON&time-standard=UTC",
+  "request_parameters": {
+    "parameters": "ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_SW_DIFF,T2M,WS10M",
+    "community": "RE",
+    "longitude": 109.1967,
+    "latitude": 12.2388,
+    "start": "20241230",
+    "end": "20260102",
+    "format": "JSON",
+    "time-standard": "UTC"
+  },
+  "http_status": 200,
+  "raw_file": "data/raw/nasa_power_nhatrang_2025_raw.json",
+  "raw_file_bytes": 813429,
+  "raw_file_sha256": "97a232b5adc4798f61543a52da6a2f13e4b256a0552dc6c434234ba31fe98b52",
+  "response_header": {
+    "title": "NASA/POWER Source Native Resolution Hourly Data",
+    "api": {
+      "version": "v2.10.6",
+      "name": "POWER Hourly API"
+    },
+    "sources": [
+      "MERRA2",
+      "SYN1DEG",
+      "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "UTC",
+    "start": "20241230",
+    "end": "20260102"
+  },
+  "response_geometry": {
+    "type": "Point",
+    "coordinates": [
+      109.197,
+      12.239,
+      52.16
+    ]
+  },
+  "response_parameters_metadata": {
+    "ALLSKY_SFC_SW_DWN": {
+      "units": "Wh/m^2",
+      "longname": "All Sky Surface Shortwave Downward Irradiance"
+    },
+    "ALLSKY_SFC_SW_DNI": {
+      "units": "Wh/m^2",
+      "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+    },
+    "ALLSKY_SFC_SW_DIFF": {
+      "units": "Wh/m^2",
+      "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+    },
+    "T2M": {
+      "units": "C",
+      "longname": "Temperature at 2 Meters"
+    },
+    "WS10M": {
+      "units": "m/s",
+      "longname": "Wind Speed at 10 Meters"
+    }
+  },
+  "record_counts_by_parameter": {
+    "ALLSKY_SFC_SW_DWN": 8856,
+    "ALLSKY_SFC_SW_DNI": 8856,
+    "ALLSKY_SFC_SW_DIFF": 8856,
+    "T2M": 8856,
+    "WS10M": 8856
+  },
+  "response_headers_subset": {
+    "Date": "Sat, 19 Dec 2026 07:32:07 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "813429"
+  }
+}

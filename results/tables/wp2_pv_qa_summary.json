@@ -1,0 +1,136 @@
+{
+  "project": "NhaTrang-Solar-BESS-Optimization",
+  "work_package": "WP2",
+  "validator": "wp2_validate_pv.py",
+  "status": "PASS",
+  "checks_passed": 24,
+  "checks_failed": 0,
+  "checks_total": 24,
+  "checks": [
+    {
+      "check": "01_required_columns",
+      "status": "PASS",
+      "detail": "All required WP1 and WP2 columns are present."
+    },
+    {
+      "check": "02_expected_hourly_record_count",
+      "status": "PASS",
+      "detail": "WP1 rows=8760, WP2 rows=8760, expected=8760."
+    },
+    {
+      "check": "03_timestamp_uniqueness_and_order",
+      "status": "PASS",
+      "detail": "Both datasets have unique, chronologically ordered local timestamps."
+    },
+    {
+      "check": "04_complete_target_year_calendar",
+      "status": "PASS",
+      "detail": "Both datasets match the complete 2025 hourly calendar."
+    },
+    {
+      "check": "05_utc_local_timestamp_consistency",
+      "status": "PASS",
+      "detail": "UTC timestamps match the local timestamps after timezone conversion."
+    },
+    {
+      "check": "06_exact_wp1_wp2_timestamp_alignment",
+      "status": "PASS",
+      "detail": "WP2 timestamps align exactly with the WP1 master dataset."
+    },
+    {
+      "check": "07_hourly_interval_duration",
+      "status": "PASS",
+      "detail": "All WP1 and WP2 interval_hours values equal 1.0."
+    },
+    {
+      "check": "08_finite_numeric_values",
+      "status": "PASS",
+      "detail": "All required numeric inputs and outputs are finite."
+    },
+    {
+      "check": "09_weather_input_alignment",
+      "status": "PASS",
+      "detail": "Maximum WP1-to-WP2 weather difference=0.00000000; tolerance=0.00011000."
+    },
+    {
+      "check": "10_synthetic_load_provenance",
+      "status": "PASS",
+      "detail": "All WP1 records explicitly identify hotel demand as synthetic."
+    },
+    {
+      "check": "11_nonnegative_irradiance_and_wind",
+      "status": "PASS",
+      "detail": "Minimum irradiance=0.00000000 W/m²; minimum wind=0.10000000 m/s."
+    },
+    {
+      "check": "12_solar_angle_ranges",
+      "status": "PASS",
+      "detail": "Solar zenith and apparent zenith are within 0–180 degrees; azimuth is within 0–360 degrees."
+    },
+    {
+      "check": "13_poa_component_reconciliation",
+      "status": "PASS",
+      "detail": "Maximum POA component reconciliation error=0.00010000 W/m²; tolerance=0.00020000 W/m²."
+    },
+    {
+      "check": "14_effective_irradiance_equals_poa",
+      "status": "PASS",
+      "detail": "Maximum effective-irradiance versus POA difference=0.00000000 W/m²."
+    },
+    {
+      "check": "15_module_temperature_plausibility",
+      "status": "PASS",
+      "detail": "Module temperature range=20.800 to 68.297 °C; temperature rise range=0.0000 to 40.5573 °C."
+    },
+    {
+      "check": "16_nonnegative_power_outputs",
+      "status": "PASS",
+      "detail": "Minimum gross DC=0.00000000 kW; net DC=0.00000000 kW; AC=0.00000000 kW."
+    },
+    {
+      "check": "17_dc_loss_fraction",
+      "status": "PASS",
+      "detail": "Maximum DC loss calculation difference=0.000000500 kW."
+    },
+    {
+      "check": "18_dc_power_reconciliation",
+      "status": "PASS",
+      "detail": "Maximum DC power reconciliation error=0.000001000 kW."
+    },
+    {
+      "check": "19_dc_energy_reconciliation",
+      "status": "PASS",
+      "detail": "Maximum component energy error=0.000000000 kWh; gross-loss-net error=0.000001000 kWh."
+    },
+    {
+      "check": "20_ac_energy_reconciliation",
+      "status": "PASS",
+      "detail": "Maximum AC energy calculation difference=0.000000000 kWh."
+    },
+    {
+      "check": "21_inverter_ac_limit",
+      "status": "PASS",
+      "detail": "Peak AC=0.86956500 kW; configured AC limit=0.86956522 kW."
+    },
+    {
+      "check": "22_independent_pvwatts_dc_crosscheck",
+      "status": "PASS",
+      "detail": "Maximum independent PVWatts DC difference=0.000000639 kW; tolerance=0.000003000 kW."
+    },
+    {
+      "check": "23_independent_pvwatts_inverter_crosscheck",
+      "status": "PASS",
+      "detail": "Maximum independent PVWatts inverter difference=0.000000980 kW; tolerance=0.000003000 kW."
+    },
+    {
+      "check": "24_fully_nighttime_generation",
+      "status": "PASS",
+      "detail": "Fully nighttime intervals=3992; maximum gross DC=0.000000000 kW; maximum AC=0.000000000 kW."
+    }
+  ],
+  "diagnostics": {
+    "estimated_ac_cap_intervals": 16,
+    "clipping_definition": "AC output within configured tolerance of inverter AC limit while positive net DC input is available. This is an estimated AC-cap diagnostic, not a standalone physical clipping measurement.",
+    "nighttime_definition": "Both interval endpoints have apparent zenith >= 90 degrees, and GHI, DNI, and DHI are all below the configured nighttime irradiance tolerance."
+  }
+}

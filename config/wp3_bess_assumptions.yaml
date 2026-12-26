@@ -1,0 +1,41 @@
+# WP3 — Hourly AC-Coupled PV + Generic LFP BESS Integrated Energy Simulation Assumptions
+# Status: PROVISIONAL_WP3 — simplified engineering energy-bucket model, NOT a commercial product spec.
+# Global parameters (PV capacity range, BESS capacity range, duration, SOC bounds, initial SOC,
+# cyclic SOC tolerance/max_iter, and system operating rules) are read dynamically from config/config.yaml
+# to preserve the single source of truth and avoid duplication.
+
+status: "PROVISIONAL_WP3"
+
+bess_model:
+  chemistry_note: "Generic commercial AC-coupled LFP (LiFePO4) benchmark; not a specific datasheet."
+  model_type: "energy_bucket_ac_coupled"
+  # Provisional engineering assumption because config.yaml leaves bess.round_trip_efficiency as null.
+  # Do NOT overwrite config.yaml's global value.
+  round_trip_efficiency: 0.90
+  round_trip_efficiency_status: "PROVISIONAL_WP3_ENGINEERING_ASSUMPTION"
+  round_trip_efficiency_note: >-
+    Symmetric AC-to-AC round-trip efficiency (eta_ch = eta_dis = sqrt(0.90) = 0.948683).
+    Provisional engineering benchmark for combined PCS + LFP cell losses; not a verified
+    specification for a particular commercial product or experimentally validated measurement.
+  degradation_modeled: false
+  standby_loss_modeled: false
+  thermal_dynamics_modeled: false
+
+simulation:
+  energy_balance_tolerance_kwh: 1.0e-6
+  power_limit_tolerance_kw: 1.0e-6
+  soc_bound_tolerance_kwh: 1.0e-6
+  simultaneous_flow_tolerance_kwh: 1.0e-9
+  zero_pv_scr_convention: "N/A"  # Reported as "N/A" (CSV) / null (JSON) when annual PV generation == 0
+  representative_pv_selection: "max_recommended"  # Maximum base-case PV capacity (33.64 kWp)
+  representative_bess_kwh: 100.0
+  dispatch_sample_hours: 48
+
+io:
+  master_input_csv: "data/processed/master_nhatrang_2025.csv"
+  pv_input_csv: "data/processed/pv_generation_2025.csv"
+  scenario_summary_csv: "data/processed/pv_bess_scenario_summary_2025.csv"
+  representative_dispatch_csv: "data/processed/pv_bess_dispatch_representative_2025.csv"
+  summary_json: "results/tables/wp3_integrated_summary.json"
+  qa_summary_json: "results/tables/wp3_integrated_qa_summary.json"
+  chart_dir: "results/charts"

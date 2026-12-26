@@ -32,3 +32,18 @@ This log records daily progress, engineering concepts learned, decisions, audit 
   7. **Runtime verification:** Created and passed `tests/verify_environment.py` on `Python 3.14.11` (`pandas` UTC→ICT tz, `pvlib` solarposition + `haydavies` + `faiman` + `sapm_cell`, `matplotlib` Agg render, `config.yaml` YAML parse).
 - **Remaining uncertainties:** Full 8,760-hr `2025` NASA POWER QA (Day 2), primary hotel EUI papers (Day 3), official module/inverter/LFP PDFs (Days 4 & 6), official EVN/MOIT PDF checks + holiday rule + turnkey CAPEX/O&M/discount rate (Day 9).
 - **Next steps:** Wait for Ame's review of `day1_audit_report.md` and the 4 user-review decisions before starting **Day 2**.
+
+---
+
+## Day 1 (Round 2 Ruthless Logic & Temporal Audit) — 2026-12-19
+
+- **Trigger:** User requested a strict adversarial second pass ("pretend a very strict boss will fire you if any error slips through").
+- **Seven subtle errors/weaknesses caught and fixed:**
+  1. **Temporal mismatch:** Explicitly framed the study as a **prospective `2027–2036` investment analysis** using late-2026 tariffs (`2892/QD-BCT`, `963/QD-BCT`) and `2025` strictly as latest complete climate proxy (verified both `2025` & `2027` have 365 days & 52 Sundays).
+  2. **Internal `config.yaml` contradiction (`35, 40 kWp > 34.8 kWp`):** Computed Dec 21 `09:00 ICT` shadow-free `GCR = 0.779` at `12.24° N` (`12°` tilt, `1.134 m` side) → `152.1 m²` glass → `58` mods → **`33.64 kWp` mid** (`27.8–36.5` range; `30.2 kWp` @ `0.70` GCR). Tightened base grid strictly to `[0, 5, 10, 15, 20, 25, 30, 33.64] kWp`; moved `[40..60]` to larger-roof sensitivity.
+  3. **False absolute ("never Peak!"):** Verified via `pvlib` that **`274 / 365` days** in Nha Trang have sunset **`> 17:30 ICT`** (max **`18:12 ICT`** in June). Corrected report text everywhere.
+  4. **Circular `60/2025/TT-BCT` eligibility & mixed-use Business tariff trap:** Verified `2892/QD-BCT` matches Production parity at LV & MV, **and** tourism-law registration + separate retail metering are required (else higher Business rate!).
+  5. **Fixed 2-pass cyclic loop & `17:00–18:00` 50/50 split caveat:** Upgraded cyclic rule to `max_iter = 10` with convergence check; documented sub-hour PV sunset drop bias.
+  6. **Missing simplifications & Pandas 4 warning:** Added `WS10M` vs. roof height, coastal `1°×1°` ocean cell, inverter low-load/night tare & 10–15 yr lifetime, and noted `day_of_week` instead of deprecated `dayofweek`.
+  7. **Source URL precision:** Marked `en.evn.com.vn` explicitly as portal homepage (exact article URLs to archive Day 9).
+- **Also verified algebraically:** `Loss_AC = Σ E_ch − Σ E_dis − (E_end − E_start)` is exact.

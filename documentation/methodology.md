@@ -61,7 +61,7 @@
   - `0 ≤ P_ch,t ≤ P_max_ch` and `0 ≤ P_dis,t ≤ P_max_dis`
   - `P_ch,t · P_dis,t = 0` (no simultaneous charge/discharge)
   - Charging allowed **only** from surplus PV (`max(0, E_pv,t − E_load,t)`)
-- **Annual boundary condition:** Two-pass cyclic simulation (end-of-year `SOC_end` feeds back as `SOC_start` until `|SOC_end − SOC_start| ≤ 0.1 kWh`), eliminating free starting energy bias.
+- **Annual boundary condition:** Iterative cyclic simulation (end-of-year `SOC_end` feeds back as `SOC_start`, up to `max_iter = 10`, stopping when `|SOC_end − SOC_start| ≤ 0.1 kWh`; raise a warning if non-convergent — never assume 2 passes always converge). Eliminates free starting energy bias.
 - **Degradation policy:** Cell capacity fade excluded from simplified base simulation and documented in `limitations.md`; tested via reduced-capacity / replacement sensitivity on Day 10.
 
 ---
@@ -76,22 +76,23 @@ For every hour `t` at the common AC-side bus (tolerance `|residual| ≤ 1e-6 kWh
 - `SCR = (Σ E_pv − Σ E_curt) / Σ E_pv` *(fraction of solar generated that stayed on site)*
 - `SSR = 1 − (Σ E_grid / Σ E_load)` *(fraction of hotel demand met without the grid)*
 - `Grid Dependency = Σ E_grid / Σ E_load = 1 − SSR`
-- `BESS Loss = Σ E_ch − Σ E_dis − (E_end − E_start)` *(reflects conversion losses; ≥ 0)*
+- `BESS Loss = Σ E_ch − Σ E_dis − (E_end − E_start)` *(exact AC-side conservation proof: from `ΔE = η_ch·ΣE_ch − ΣE_dis/η_dis`, charge loss = `(1−η_ch)·ΣE_ch` and discharge loss = `(1/η_dis − 1)·ΣE_dis`, whose sum equals `ΣE_ch − ΣE_dis − ΔE ≥ 0`!)*
 
 ---
 
 ## 6. Tariff Mapping & 10-Year Economic Model (Day 9)
 
+- **Temporal framing:** Prospective Years `1–10` (`2027–2036`) evaluated under the currently enacted late-2026 tariff (`Decision 2892/QD-BCT`) and ToU clock (`Decision 963/QD-BCT`), using `2025` weather strictly as a repeatable climate proxy (both `2025` and `2027` are 365-day years with 52 Sundays; use `DatetimeIndex.day_of_week`, NOT deprecated `dayofweek`).
 - **Tariff category & schedule (provisional pending primary PDF confirmation):**
-  - Tourist Accommodation Establishments, **Decision 2892/QD-BCT** (eff. 2026-11-01, ex-VAT): LV (`≤ 1 kV`) vs. MV (`> 1 kV`).
+  - Tourist Accommodation Establishments, **Decision 2892/QD-BCT** (eff. 2026-11-01, ex-VAT): LV (`≤ 1 kV`) vs. MV (`> 1 kV`). *(Requires tourism-law registration; mixed-use leased retail must be billed at higher Business rates!)*
   - Time-of-Use schedule, **Decision 963/QD-BCT** (eff. 2026-04-22): Peak Mon–Sat `17:30–22:30` (Sun none), Off-peak `00:00–06:00` daily, Normal otherwise.
-  - **Boundary-hour rule (hour-beginning ICT timestamps):** `17:00–18:00` and `22:00–23:00` on Mon–Sat use `0.5 × rate_normal + 0.5 × rate_peak`.
+  - **Boundary-hour rule (hour-beginning ICT timestamps):** `17:00–18:00` and `22:00–23:00` on Mon–Sat use `0.5 × rate_normal + 0.5 × rate_peak`. *(Approximation note: during `17:00–18:00`, PV drops sharply before sunset in summer, so net grid import isn't strictly 50/50 — small sub-hour bias acknowledged in `limitations.md`!)*
 - **Financial convention:** Constant **real VND** (no general inflation added to cash flows), paired with a **real discount rate `r`**. VAT consistently **excluded** across CapEx, O&M, and EVN tariffs.
 - **10-Year Net Present Cost (NPC):**
   `NPC = CAPEX_0 + Σ_{y=1..10} [(C_grid,y + C_om,y + C_rep,y) / (1 + r)^y] − [V_res,10 / (1 + r)^10]`
   - `C_grid,y`: annual EVN electricity bill (constant real tariff in base case; real escalation sensitivity optional).
   - `C_om,y`: annual PV + BESS O&M.
-  - `C_rep,y`: replacement CapEx if equipment lifetime < 10 years (e.g., sensitivity if BESS/inverter replaced).
+  - `C_rep,y`: replacement CapEx if equipment lifetime < 10 years (check string-inverter 10–15 yr warranty on Day 4/9 & BESS aging sensitivity on Day 10).
   - `V_res,10`: recommended **`0`** in conservative base case; degraded straight-line sensitivity for PV tested separately.
 - **Derived metrics:** `NPS = NPC_grid_only − NPC_config`, simple payback, and discounted payback (explicitly stated as `> 10 years` / `Not recovered` if applicable).
 

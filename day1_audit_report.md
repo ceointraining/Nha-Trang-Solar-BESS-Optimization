@@ -12,7 +12,7 @@
 
 The original Day 1 setup had a strong structural foundation (clean folder layout, working Python 3.14.11 virtual environment, honest `TBD` placeholders, AC-side energy balance, and zero fabricated simulation outputs). However, an independent evidence-based audit uncovered **three Critical issues** and **five Major gaps** that would have materially distorted the modeling if left uncorrected:
 
-1. **Rooftop area vs. PV capacity conflation (Critical):** Calling `300–350 m²` the *usable* roof for a 7-story, 50-room hotel overestimated feasible PV capacity (`50–70 kWp`). Accounting for setbacks, mechanical equipment, walkways, and real 580 W module dimensions yields **`~31.9–37.7 kWp`** (`~34.8 kWp` mid).
+1. **Rooftop area vs. PV capacity conflation (Critical):** Calling `300–350 m²` the *usable* roof for a 7-story, 50-room hotel overestimated feasible PV capacity (`50–70 kWp`). Accounting for setbacks, mechanical equipment, Dec 21 `09:00 ICT` shadow-free pitch (`GCR = 0.78`), and real 580 W module dimensions yields **`~27.8–36.5 kWp`** (**`33.64 kWp` mid**; `30.2 kWp` with extra walkways).
 2. **NASA POWER unit & metadata mismatch (Critical):** The draft assumed `W/m²`. A live metadata probe of NASA POWER API `v2.10.6` returned **`Wh/m^2`**, `fill_value = -999.0`, and grid elevation `52.16 m`.
 3. **Vietnam's updated 2026 ToU clock schedule (Critical):** Without explicitly verifying the 2026 schedule, the project risked applying legacy split midday/evening peaks. **Decision No. 963/QD-BCT** (eff. `2026-04-22`) abolished midday peaks and set a single evening peak **Mon–Sat `17:30–22:30` (Sunday none)** — fundamentally reshaping why BESS can earn value, and introducing half-hour boundary rules (`17:00–18:00` and `22:00–23:00`).
 
@@ -24,7 +24,7 @@ The original Day 1 setup had a strong structural foundation (clean folder layout
 
 | Area | Original Assumption | Finding | Correction | Severity | Status |
 |---|---|---|---|---|---|
-| **Rooftop feasibility & PV range** | `300–350 m²` "usable" roof → `50–70 kWp`; range `10–60 kWp` | Conflated gross roof, net usable zone, and module glass area; `60 kWp` needs `~267 m²` glass (`~550–600 m²` gross roof) | Built transparent cascade (`325 m²` gross → `195 m²` net → `156 m²` glass → `60` × 580 W = **`34.8 kWp` mid**). Kept brief range in config notes; recommended `[0–40 kWp]` feasible base & `[45–60 kWp]` unconstrained sensitivity | **Critical** | Corrected (range pending user review) |
+| **Rooftop feasibility & PV range** | `300–350 m²` "usable" roof → `50–70 kWp`; range `10–60 kWp` | Conflated gross roof, net usable zone, and module glass area; Round 1 also mistakenly left `35` & `40 kWp` inside base range above `34.8`! | Built verified cascade (`325 m²` gross → `195 m²` net → `152.1 m²` glass @ `GCR=0.78` → `58` × 580 W = **`33.64 kWp` mid**). Feasible base grid: **`[0, 5, 10, 15, 20, 25, 30, 33.64]`**; `[40..60]` sensitivity | **Critical** | Corrected (Round 2 tightened!) |
 | **NASA POWER units & API metadata** | Assumed `W/m²`; units unchecked | Live API `v2.10.6` probe returns **`Wh/m^2`**, `fill_value=-999.0`, sources `MERRA2/SYN1DEG/POWER`, snapped coord `[109.197, 12.239, 52.16 m]` | Updated `config.yaml`, `data_dictionary.md`, `methodology.md` with exact API metadata & 1-h conversion rule | **Critical** | Verified & corrected |
 | **Vietnam ToU clock schedule** | Unspecified / risked legacy split peak | **Decision 963/QD-BCT** (eff. `2026-04-22`) moved peak to **Mon–Sat `17:30–22:30`** (Sun none); off-peak `00:00–06:00` daily; half-hour boundaries exist | Recorded exact ToU windows in `config.yaml` & `methodology.md`; added **`0.5 × normal + 0.5 × peak`** weighting for boundary hours | **Critical** | Corrected (PDF check pending Day 9) |
 | **EVN tourist tariff rates & voltage** | Rates `TBD`; casual `LV ≤ 1 kV` assumption | **Decision 2892/QD-BCT** (eff. `2026-11-01`, ex-VAT) published LV `≤ 1 kV` (`1,966/1,274/3,586`) & MV `> 1 kV` (`1,814/1,166/3,348`). A 50-room hotel may plausibly use MV transformer; `Circular 60/2025` ToU clause & holiday rules need PDF check | Recorded both voltage tiers in `config.yaml` (`B — Literature-supported`), flagged LV vs. MV for user review, logged pending PDF verification | **Major** | Updated (user review + PDF check pending) |
@@ -66,9 +66,9 @@ The original Day 1 setup had a strong structural foundation (clean folder layout
 | Weather year | `2025` | year | **E** | Start/end probes valid; full QA Day 2 | Pending Day 2 |
 | Irradiance units | `Wh/m^2` (`fill_value=-999.0`) | `Wh/m²` | **A** | NASA POWER API `v2.10.6` probe | Verified |
 | Hotel archetype | 50 rooms, ~7 floors, ~2,200 m² GFA | — | **C** | Hypothetical 3-star mid-size hotel | Provisional |
-| Gross / Net / Glass roof area | `325` / `195` / `156` (mid) | m² | **C** | `40%` equipment/setback, `80%` packing | Corrected |
-| Physically feasible PV max | `34.8` mid (`31.9–37.7` range) | kWp DC | **C** | `60` × `580 W` (`2.583 m²/mod`) | Corrected |
-| PV base search range | Rec: `[0, 5..40]` (brief: `[10..60]`) | kWp DC | **D** | `45–60 kWp` = unconstrained sensitivity | Pending user review |
+| Gross / Net / Glass roof area | `325` / `195` / `152.1` (mid @ `GCR=0.78`) | m² | **C** | `40%` equipment/setback, Dec 21 `09:00` shadow-free `GCR=0.78` (`0.70` w/ walkways) | Corrected (Round 2) |
+| Physically feasible PV max | **`33.64`** mid (`27.8–36.5` range) | kWp DC | **C** | `58` × `580 W` (`2.5833 m²/mod`; `30.2 kWp` @ `0.70` GCR) | Corrected (Round 2) |
+| PV base search range | Rec: **`[0, 5..30, 33.64]`** (brief: `[10..60]`) | kWp DC | **D** | Strictly `≤ 33.64 kWp`; `[40–60]` = larger-roof sensitivity | Pending user review |
 | DC/AC ratio | `1.15` | — | **C** | Tentative commercial convention | Confirm Day 4 |
 | Annual hotel load | `null` (Low / Base / High) | kWh/yr | **E** | Benchmark & synthesize Day 3 | Pending Day 3 |
 | BESS search range | `[0, 20, 40, 60, 80, 100]` | kWh nom. | **D** | Includes `0` (PV-only) | Retained |
@@ -88,8 +88,8 @@ The original Day 1 setup had a strong structural foundation (clean folder layout
 
 ## 5. Major Technical Decisions (Plain Language)
 
-1. **Why rooftop math matters:** A 7-story hotel has a small roof relative to its floor area. Leaving `60 kWp` as a base-case recommendation would tell a hotel to put panels where its elevator room, water tanks, and AC units sit. Separating **gross → net → module glass** keeps the research honest and realistic (`~35 kWp` max mid-case!).
-2. **Why `Decision 963/QD-BCT` changes the whole story:** Vietnam moved peak electricity hours strictly into the **evening (`17:30–22:30`)**. Solar panels generate during **Normal hours (`1,966` or `1,814` VND/kWh)** — never Peak! That means a battery *can* store daytime surplus and dodge evening Peak rates (`3,586` or `3,348` VND/kWh — a **~`1,534–1,620 VND/kWh` spread**!). Still, whether that spread pays back a battery inside 10 years is an honest empirical question — **0 kWh remains a completely valid answer!**
+1. **Why rooftop math matters:** A 7-story hotel has a small roof relative to its floor area. Leaving `60 kWp` (or even `35–40 kWp` above the `33.64 kWp` mid-case limit!) inside the base grid would contradict our own geometry. Separating **gross → net → module glass** (`GCR = 0.78` at Dec 21 `09:00 ICT`) keeps the research airtight.
+2. **Why `Decision 963/QD-BCT` & `2027–2036` framing matter:** Vietnam moved peak electricity hours into the **evening (`17:30–22:30`)**. Solar panels generate *predominantly* during **Normal hours (`1,966` or `1,814` VND/kWh)** — with a **small late-afternoon tail overlapping `17:30–18:12 ICT` on 274/365 days** (`pvlib`-verified sunset!). Storing daytime surplus to offset evening Peak rates (`3,586` or `3,348` VND/kWh — a **~`1,534–1,620 VND/kWh` spread**) is an honest empirical test — **0 kWh remains a completely valid answer!** And framing the study as **prospective `2027–2036`** (not a back-cast of 2025's bill!) resolves the `2025` weather vs. `Nov 2026` tariff mismatch cleanly.
 3. **Why `0%` Year-10 residual value is the cleaner base case:** Counting 60% of a 10-year-old rooftop array's upfront cost as "cash back" assumes someone would buy used rooftop panels at book value. Starting at **`0%`** tests whether the system pays for itself purely through electricity savings over 10 years, while testing a degraded residual value separately shows how much post-Year-10 life matters.
 4. **Why `Wh/m^2` + midpoint sun angle prevent silent bugs:** Mixing up `hour-beginning` timestamps with solar noon causes `pvlib` to calculate wrong sun angles near sunrise and sunset. Using `t + 30 min` for sun position fixes that cleanly before any code is written.
 
@@ -111,8 +111,8 @@ The original Day 1 setup had a strong structural foundation (clean folder layout
 - **Objective:** `minimize NPC(P_pv, E_bess)` over 10 years (equivalent to maximizing `NPS = NPC_grid_only − NPC` for identical load).
 - **Hard constraints:** Hourly AC energy balance (`|residual| ≤ 1e-6 kWh`), non-negative `E_grid` & `E_curt`, `E_min ≤ E_t ≤ E_max`, `0 ≤ P_ch, P_dis ≤ P_max`, `P_ch · P_dis = 0`, zero grid export, zero grid charging, `0 ≤ P_pv ≤ P_pv_roof_max`.
 - **Search ranges & resolution:**
-  - *Recommended base:* `P_pv ∈ {0, 5, 10, 15, 20, 25, 30, 35, 40}` kWp (refine to `2.5 kWp` step around top candidates); `E_bess ∈ {0, 20, 40, 60, 80, 100}` kWh (refine to `5–10 kWh` around optimum).
-  - *Unconstrained sensitivity:* `P_pv ∈ {45, 50, 55, 60}` kWp (clearly labeled larger-roof case).
+  - *Recommended base:* `P_pv ∈ {0, 5, 10, 15, 20, 25, 30, 33.64}` kWp (strictly ≤ `33.64 kWp` mid-case roof max; refine around top candidates); `E_bess ∈ {0, 20, 40, 60, 80, 100}` kWh (refine to `5–10 kWh` around optimum).
+  - *Unconstrained sensitivity:* `P_pv ∈ {40, 45, 50, 55, 60}` kWp (clearly labeled larger-roof case ~`390–640 m²` gross).
   - *Zero-battery always tested:* `E_bess = 0` included in every sweep.
 - **Credibility check:** Inspect neighbor stability, flag boundary hits (e.g., if optimal `P_pv` hits roof max!), and explicitly report **"best tested candidate on the discrete grid"** — NOT a proven continuous global optimum.
 
@@ -193,9 +193,28 @@ The original Day 1 setup had a strong structural foundation (clean folder layout
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
-| **1** | **Base-case PV upper bound** *(adjusting brief's initial `10–60 kWp`)* | **(a)** `0–40 kWp` feasible base + `45–60 kWp` unconstrained sensitivity · **(b)** Keep `10–60 kWp` directly *(would require assuming a wider 5-story / ~550 m² roof)* | **(a) `0–40 kWp` feasible base** — matches a realistic 7-story, 50-room hotel roof honestly |
+| **1** | **Base-case PV upper bound** *(adjusting brief's initial `10–60 kWp`)* | **(a)** `0–33.64 kWp` feasible base + `40–60 kWp` larger-roof sensitivity · **(b)** Keep `10–60 kWp` directly *(requires assuming a wider ~570–640 m² roof)* | **(a) `0–33.64 kWp` feasible base** — matches a realistic 7-story, 50-room hotel roof honestly |
 | **2** | **EVN voltage connection base case** | **(a)** Low Voltage `≤ 1 kV` (`1,966/1,274/3,586` VND/kWh) · **(b)** Medium Voltage `> 1 kV` (`1,814/1,166/3,348` VND/kWh) | **(b) Medium Voltage `> 1 kV` with LV as sensitivity** *(a 50-room hotel with central AC often uses a dedicated MV transformer ~150–250 kVA — either is defensible if we test both!)* |
 | **3** | **Year-10 PV residual value base case** | **(a)** `0%` conservative base + degraded straight-line sensitivity · **(b)** Nonzero straight-line base | **(a) `0%` conservative base** — avoids assuming uncertain resale value inside a 10-yr study |
 | **4** | **VAT convention** | **(a)** Exclude VAT everywhere (matches EVN base table) · **(b)** Include VAT everywhere | **(a) Exclude VAT consistently** *(standard commercial comparison; note tax-status caveat in report)* |
 
-*(Reminder: all technical corrections—`Wh/m^2` units, `Decision 963/QD-BCT` evening-only peak windows, `50/50` boundary-hour weighting, A–E evidence classification, optimization math, and `verify_environment.py`—are already applied and verified.)*
+*(Reminder: all technical corrections—`Wh/m^2` units, `Decision 963/QD-BCT` evening-only peak windows, `50/50` boundary-hour weighting, prospective `2027–2036` framing, A–E evidence classification, optimization math, and `verify_environment.py`—are already applied and verified.)*
+
+---
+
+## 14. Round 2 — Ruthless Logic, Temporal & Adversarial Review
+
+After re-auditing Round 1 like a skeptical senior reviewer trying to break our own report, **7 additional subtle errors/weaknesses** were caught and fixed:
+
+| # | Round 1 Weakness ("How a Strict Boss Catches It") | Evidence / Proof | Fix Applied |
+|---|---|---|---|
+| **R2-1** | **Temporal mismatch (`2025` weather vs. `Nov 2026` tariff):** Draft never stated whether it was back-casting 2025 or forecasting forward! Applying Nov 2026 rates to 2025 bills is anachronistic. | `Decision 2892/QD-BCT` eff. `2026-11-01`; `Decision 963/QD-BCT` eff. `2026-04-22`. Calendar check: `2025` & `2027` both have `365 days` & `52 Sundays`. | Defined explicitly as **prospective `2027–2036` investment analysis** using `2025` strictly as latest complete climate proxy. |
+| **R2-2** | **Self-contradiction inside `config.yaml` (`35` & `40 kWp` > `34.8 kWp` max!):** Put `35` & `40` inside "recommended feasible" grid two lines below `physical_roof_max_kwp_mid: 34.8`! | Python rooftop check with Dec 21 `09:00 ICT` solar elevation `36.86°` (`12°` tilt, `1.134 m` side) → **`GCR = 0.779`**, `152.1 m²` glass → `58` mods → **`33.64 kWp`**. | Tightened base grid strictly to **`[0, 5, 10, 15, 20, 25, 30, 33.64]` kWp**; moved **`[40, 45, 50, 55, 60]`** to larger-roof sensitivity. |
+| **R2-3** | **False absolute statement ("Solar panels — never Peak!"):** Claimed zero PV overlap with `17:30–22:30` evening peak. | `pvlib` sunrise/sunset for `12.2388° N, 109.1967° E`: **`274 / 365 days`** have sunset **`> 17:30 ICT`** (max **`18:12 ICT`** in June!). | Corrected text everywhere: *predominantly* Normal hours, small late-afternoon tail in `17:30–18:12 ICT` on spring/summer Mon–Sat. |
+| **R2-4** | **Circular `60/2025/TT-BCT` eligibility & mixed-use Business tariff trap:** Treated Tourist Accommodation rate as automatic for *any* hotel building. | Confirmed `Decision 2892` matches Production rates at LV/MV (`1,966/1,274/3,586` & `1,814/1,166/3,348`), **AND** `Circ. 60/2025` (Dec 2, 2025) requires tourism-law registration & separate metering for leased retail (else higher **Business** rate!). | Documented eligibility caveat in `assumptions.md`, `limitations.md`, `methodology.md`, and `sources.md`. |
+| **R2-5** | **Fixed "2-pass" cyclic BESS assumption & `17:00–18:00` 50/50 split caveat:** Neither is exact in all cases. | Under summer PV sunset drop, net grid import in `17:00–17:30` < `17:30–18:00`; fixed 2-pass loop doesn't mathematically guarantee convergence for arbitrary parameters. | Changed cyclic rule to **`max_iter = 10`** with convergence assertion; explicitly documented sub-hour `17:00–18:00` bias. |
+| **R2-6** | **Subtle missing simplifications (`WS10M` height, coastal `1°×1°` ocean cell, inverter low-load/tare & 10–15 yr life, `dayofweek` deprecation):** | `WS10M` = 10 m vs ~21–25 m roof; Nha Trang sits on East Coast; `pandas` raised `Pandas4Warning` for `dayofweek`. | Logged all 4 in `limitations.md`, `config.yaml`, & `methodology.md` (`use day_of_week`). |
+| **R2-7** | **Portal homepage URL labeled loosely in `sources.md`:** `https://en.evn.com.vn/` is the homepage, not the deep article PDF link. | Audit verification of `sources.md`. | Labeled explicitly as *"portal homepage — archive exact article URL Day 9"*. |
+
+*(Also algebraically verified `Loss_AC = Σ E_ch − Σ E_dis − (E_end − E_start)` — mathematically exact!)*
+

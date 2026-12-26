@@ -28,7 +28,8 @@
 - **Representative coordinates (engineering assumption — NOT a real hotel):** `12.2388° N, 109.1967° E`.
 - **NASA POWER API returned grid point (verified probe, 2026-12-19):** `12.239° N, 109.197° E`, elevation `52.16 m`.
 - **Civil time zone:** `Asia/Ho_Chi_Minh` (`UTC+07:00`, no DST).
-- **Weather year:** `2025` (provisional — start/end probes valid; full 8,760-hr completeness check scheduled for Day 2).
+- **Temporal framing (critical — eliminates 2025 vs. 2026 anachronism):** This is a **prospective 10-year investment analysis (Years 1–10 = 2027–2036)** evaluated under Vietnam's **currently enacted late-2026 electricity tariff & ToU schedule** (`Decision 2892/QD-BCT`, eff. `2026-11-01`; `Decision 963/QD-BCT`, eff. `2026-04-22`). The **`2025` NASA POWER dataset** is used strictly as the **latest complete historical calendar-year climate proxy** (365 days, 52 Sundays — identical day count to `2027`), **NOT** to reconstruct the hotel's historical 2025 bill!
+- **Solar-to-peak overlap fact (verified via `pvlib` geometry):** Sunset at `12.2388° N, 109.1967° E` occurs after `17:30 ICT` on **274 of 365 days** (latest sunset: **`18:12 ICT`** in June). Therefore, solar generation occurs *predominantly* during Normal hours (`06:00–17:30`), with a **small low-sun tail overlapping the start of the `17:30–22:30` evening peak** on Mon–Sat in spring/summer!
 
 ---
 
@@ -42,12 +43,12 @@
 |---|---|---|
 | 1. **Gross rooftop area** | `~2,200 m² GFA ÷ 7 floors` | `300–350 m²` (mid: `325 m²`) |
 | 2. **Net usable PV layout zone** | Deduct `~40%` for parapets, stair/elevator overrun, HVAC condensers, water tanks | `180–210 m²` (mid: `195 m²`) |
-| 3. **Actual module-covered glass area** | Apply `~80%` packing factor for walkways & row spacing | `144–168 m²` (mid: `156 m²`) |
-| 4. **Reference Tier-1 module** | 580 W (`2.278 × 1.134 m = 2.583 m²`, ~22.45–22.5% eff.) *(confirm PDF Day 4)* | `2.583 m² / module` |
-| 5. **Max physically feasible DC capacity** | `floor(module_area / 2.583) × 0.580 kWp` | **`31.9–37.7 kWp`** (mid: **`34.8 kWp`**; upper generous layout ~`40 kWp`) |
-| 6. **Max inverter AC rating** | At tentative `DC/AC = 1.15` | `~30.3 kW AC` (mid) |
+| 3. **Actual module-covered glass area** | `GCR = 0.78` (verified Dec 21 09:00 ICT shadow-free limit at `12°` tilt, `1.134 m` side); `0.70` w/ extra walkways | `126.0–163.8 m²` (mid: **`152.1 m²`** @ `0.78`; `136.5 m²` @ `0.70`) |
+| 4. **Reference Tier-1 module** | 580 W (`2.278 × 1.134 m = 2.5833 m²`, ~22.45–22.5% eff.) *(confirm PDF Day 4)* | `2.5833 m² / module` |
+| 5. **Max physically feasible DC capacity** | `floor(module_area / 2.5833) × 0.580 kWp` | **`27.8–36.5 kWp`** (mid: **`33.64 kWp`**, `58` mods @ `0.78`; `30.2 kWp` @ `0.70`) |
+| 6. **Max inverter AC rating** | At tentative `DC/AC = 1.15` | `~29.3 kW AC` (mid) |
 
-> **Audit conclusion:** A `60 kWp` installation needs `~267 m²` of *pure module glass* (`~550–600 m²` gross roof), exceeding a typical 7-story 50-room hotel roof. Base-case optimization should therefore be constrained to **`0–40 kWp`** *(pending user review to adjust the brief's initial `10–60 kWp` range)*, with `45–60 kWp` clearly separated as an **unconstrained/larger-roof sensitivity scenario**.
+> **Audit conclusion:** A `60 kWp` installation needs `~267 m²` of *pure module glass* (`~570–640 m²` gross roof), exceeding a typical 7-story 50-room hotel roof. The strictly feasible base-case grid is therefore **`[0, 5, 10, 15, 20, 25, 30, 33.64] kWp`** *(every point ≤ `33.64 kWp` mid-case limit — pending user review!)*, with **`[40, 45, 50, 55, 60] kWp`** separated as a **larger-roof / unconstrained sensitivity scenario**.
 
 ---
 

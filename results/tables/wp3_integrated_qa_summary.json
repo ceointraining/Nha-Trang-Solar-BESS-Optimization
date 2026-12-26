@@ -1,0 +1,213 @@
+{
+  "work_package": "WP3",
+  "overall_status": "PASS",
+  "counts": {
+    "PASS": 39,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT CHECKED": 0
+  },
+  "charts_generated": [
+    "results\\charts\\wp3_annual_energy_comparison.png",
+    "results\\charts\\wp3_pv_bess_performance_heatmap.png",
+    "results\\charts\\wp3_grid_import_comparison.png",
+    "results\\charts\\wp3_hourly_dispatch_sample.png"
+  ],
+  "checks": [
+    {
+      "check": "scenario_count",
+      "status": "PASS",
+      "detail": "Found 48 scenarios (expected 48)."
+    },
+    {
+      "check": "all_scenarios_cyclic_soc_converged",
+      "status": "PASS",
+      "detail": "48/48 scenarios converged cyclically within 0.1 kWh."
+    },
+    {
+      "check": "all_scenarios_energy_balance_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_energy_balance."
+    },
+    {
+      "check": "all_scenarios_soc_bounds_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_soc_bounds."
+    },
+    {
+      "check": "all_scenarios_power_limits_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_power_limits."
+    },
+    {
+      "check": "all_scenarios_no_simultaneous_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_no_simultaneous."
+    },
+    {
+      "check": "all_scenarios_no_grid_charging_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_no_grid_charging."
+    },
+    {
+      "check": "all_scenarios_no_grid_export_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_no_grid_export."
+    },
+    {
+      "check": "all_scenarios_non_negative_flag",
+      "status": "PASS",
+      "detail": "48/48 scenarios passed qa_non_negative."
+    },
+    {
+      "check": "ssr_plus_grid_dependency_equals_one",
+      "status": "PASS",
+      "detail": "Max |SSR + Grid_dependency - 1| = 0.00e+00."
+    },
+    {
+      "check": "zero_pv_scr_convention",
+      "status": "PASS",
+      "detail": "All 6 zero-PV scenarios use SCR='N/A'."
+    },
+    {
+      "check": "zero_pv_no_bess_activity",
+      "status": "PASS",
+      "detail": "Zero-PV scenarios have zero BESS charge/discharge (no grid charging)."
+    },
+    {
+      "check": "zero_bess_no_bess_activity",
+      "status": "PASS",
+      "detail": "All 8 zero-BESS scenarios have zero BESS charge/discharge."
+    },
+    {
+      "check": "representative_scenario_set",
+      "status": "PASS",
+      "detail": "Found ['PV0_BESS0', 'PV33.64_BESS0', 'PV33.64_BESS100'] (expected ['PV0_BESS0', 'PV33.64_BESS0', 'PV33.64_BESS100'])."
+    },
+    {
+      "check": "PV0_BESS0_timestamps_and_rows",
+      "status": "PASS",
+      "detail": "8760 rows."
+    },
+    {
+      "check": "PV0_BESS0_hourly_energy_balance",
+      "status": "PASS",
+      "detail": "Max |residual| = 0.00e+00 kWh."
+    },
+    {
+      "check": "PV0_BESS0_soc_bounds",
+      "status": "PASS",
+      "detail": "[0.000, 0.000] kWh."
+    },
+    {
+      "check": "PV0_BESS0_power_limits",
+      "status": "PASS",
+      "detail": "p_max = 0.00 kW."
+    },
+    {
+      "check": "PV0_BESS0_no_simultaneous_ch_dis",
+      "status": "PASS",
+      "detail": "Simultaneous flow check."
+    },
+    {
+      "check": "PV0_BESS0_no_grid_charging",
+      "status": "PASS",
+      "detail": "PV-surplus-only charging check."
+    },
+    {
+      "check": "PV0_BESS0_no_grid_export",
+      "status": "PASS",
+      "detail": "Zero-export check."
+    },
+    {
+      "check": "PV0_BESS0_annual_grid_reconciliation",
+      "status": "PASS",
+      "detail": "|hourly_sum - summary| = 0.0000 kWh."
+    },
+    {
+      "check": "grid_only_baseline_exact",
+      "status": "PASS",
+      "detail": "Grid import equals load every hour; all PV/BESS flows zero."
+    },
+    {
+      "check": "PV33.64_BESS0_timestamps_and_rows",
+      "status": "PASS",
+      "detail": "8760 rows."
+    },
+    {
+      "check": "PV33.64_BESS0_hourly_energy_balance",
+      "status": "PASS",
+      "detail": "Max |residual| = 7.11e-15 kWh."
+    },
+    {
+      "check": "PV33.64_BESS0_soc_bounds",
+      "status": "PASS",
+      "detail": "[0.000, 0.000] kWh."
+    },
+    {
+      "check": "PV33.64_BESS0_power_limits",
+      "status": "PASS",
+      "detail": "p_max = 0.00 kW."
+    },
+    {
+      "check": "PV33.64_BESS0_no_simultaneous_ch_dis",
+      "status": "PASS",
+      "detail": "Simultaneous flow check."
+    },
+    {
+      "check": "PV33.64_BESS0_no_grid_charging",
+      "status": "PASS",
+      "detail": "PV-surplus-only charging check."
+    },
+    {
+      "check": "PV33.64_BESS0_no_grid_export",
+      "status": "PASS",
+      "detail": "Zero-export check."
+    },
+    {
+      "check": "PV33.64_BESS0_annual_grid_reconciliation",
+      "status": "PASS",
+      "detail": "|hourly_sum - summary| = 0.0000 kWh."
+    },
+    {
+      "check": "PV33.64_BESS100_timestamps_and_rows",
+      "status": "PASS",
+      "detail": "8760 rows."
+    },
+    {
+      "check": "PV33.64_BESS100_hourly_energy_balance",
+      "status": "PASS",
+      "detail": "Max |residual| = 7.11e-15 kWh."
+    },
+    {
+      "check": "PV33.64_BESS100_soc_bounds",
+      "status": "PASS",
+      "detail": "[20.000, 20.000] kWh."
+    },
+    {
+      "check": "PV33.64_BESS100_power_limits",
+      "status": "PASS",
+      "detail": "p_max = 50.00 kW."
+    },
+    {
+      "check": "PV33.64_BESS100_no_simultaneous_ch_dis",
+      "status": "PASS",
+      "detail": "Simultaneous flow check."
+    },
+    {
+      "check": "PV33.64_BESS100_no_grid_charging",
+      "status": "PASS",
+      "detail": "PV-surplus-only charging check."
+    },
+    {
+      "check": "PV33.64_BESS100_no_grid_export",
+      "status": "PASS",
+      "detail": "Zero-export check."
+    },
+    {
+      "check": "PV33.64_BESS100_annual_grid_reconciliation",
+      "status": "PASS",
+      "detail": "|hourly_sum - summary| = 0.0000 kWh."
+    }
+  ]
+}

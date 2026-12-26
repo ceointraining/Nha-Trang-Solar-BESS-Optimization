@@ -1,0 +1,201 @@
+{
+  "synthetic_data_label": "SYNTHETIC_NOT_MEASURED",
+  "assumption_status": "PROVISIONAL_WP1",
+  "random_seed": null,
+  "deterministic": true,
+  "interval_hours": 1.0,
+  "rooms": 50,
+  "gfa_m2": 2200.0,
+  "output_file": "data/processed/hotel_load_2025.csv",
+  "rows": 8760,
+  "scenarios": {
+    "low": {
+      "annual_kwh": 265646.7,
+      "eui_kwh_per_m2_yr": 120.75,
+      "kwh_per_room_yr": 5312.93,
+      "avg_kw": 30.325,
+      "peak_kw": 56.036,
+      "min_kw": 11.062,
+      "peak_timestamp_ict": "2025-06-07 18:00:00+07:00",
+      "load_factor": 0.5412
+    },
+    "base": {
+      "annual_kwh": 331530.8,
+      "eui_kwh_per_m2_yr": 150.7,
+      "kwh_per_room_yr": 6630.62,
+      "avg_kw": 37.846,
+      "peak_kw": 72.097,
+      "min_kw": 13.091,
+      "peak_timestamp_ict": "2025-06-07 18:00:00+07:00",
+      "load_factor": 0.5249
+    },
+    "high": {
+      "annual_kwh": 404866.26,
+      "eui_kwh_per_m2_yr": 184.03,
+      "kwh_per_room_yr": 8097.33,
+      "avg_kw": 46.218,
+      "peak_kw": 87.328,
+      "min_kw": 15.44,
+      "peak_timestamp_ict": "2025-06-01 17:00:00+07:00",
+      "load_factor": 0.5292
+    }
+  },
+  "base_components": {
+    "guest_rooms_kw": {
+      "annual_kwh": 36413.47,
+      "share_pct": 10.98,
+      "avg_kw": 4.157,
+      "peak_kw": 8.653
+    },
+    "hvac_kw": {
+      "annual_kwh": 159608.11,
+      "share_pct": 48.14,
+      "avg_kw": 18.22,
+      "peak_kw": 42.076
+    },
+    "lighting_kw": {
+      "annual_kwh": 33987.22,
+      "share_pct": 10.25,
+      "avg_kw": 3.88,
+      "peak_kw": 6.862
+    },
+    "kitchen_ref_kw": {
+      "annual_kwh": 33975.91,
+      "share_pct": 10.25,
+      "avg_kw": 3.879,
+      "peak_kw": 7.442
+    },
+    "laundry_kw": {
+      "annual_kwh": 8635.9,
+      "share_pct": 2.6,
+      "avg_kw": 0.986,
+      "peak_kw": 4.321
+    },
+    "water_heating_kw": {
+      "annual_kwh": 17323.48,
+      "share_pct": 5.23,
+      "avg_kw": 1.978,
+      "peak_kw": 6.226
+    },
+    "common_areas_kw": {
+      "annual_kwh": 18459.51,
+      "share_pct": 5.57,
+      "avg_kw": 2.107,
+      "peak_kw": 2.8
+    },
+    "pumps_aux_kw": {
+      "annual_kwh": 23127.19,
+      "share_pct": 6.98,
+      "avg_kw": 2.64,
+      "peak_kw": 3.933
+    }
+  },
+  "diagnostics": {
+    "night_mean_kw_00_05": 22.651,
+    "day_mean_kw_08_17": 44.66,
+    "evening_mean_kw_18_21": 46.499,
+    "night_to_day_ratio": 0.507,
+    "corr_hvac_vs_temp_air": 0.817,
+    "corr_total_vs_temp_air": 0.6332,
+    "corr_hvac_vs_occupancy": 0.4767,
+    "max_component_reconciliation_abs_err_kw": 0.0
+  },
+  "monthly_summary": {
+    "1": {
+      "load_low_kwh": 16364.3,
+      "load_base_kwh": 20179.3,
+      "load_high_kwh": 24485.8,
+      "hvac_base_kwh": 6122.8,
+      "peak_base_kw": 42.1,
+      "occ_base_mean": 0.621
+    },
+    "2": {
+      "load_low_kwh": 16229.6,
+      "load_base_kwh": 20094.2,
+      "load_high_kwh": 24474.5,
+      "hvac_base_kwh": 7201.4,
+      "peak_base_kw": 45.86,
+      "occ_base_mean": 0.651
+    },
+    "3": {
+      "load_low_kwh": 21208.0,
+      "load_base_kwh": 26473.7,
+      "load_high_kwh": 32468.3,
+      "hvac_base_kwh": 11683.5,
+      "peak_base_kw": 56.16,
+      "occ_base_mean": 0.721
+    },
+    "4": {
+      "load_low_kwh": 22929.8,
+      "load_base_kwh": 28791.5,
+      "load_high_kwh": 35474.7,
+      "hvac_base_kwh": 14066.8,
+      "peak_base_kw": 61.5,
+      "occ_base_mean": 0.779
+    },
+    "5": {
+      "load_low_kwh": 26919.4,
+      "load_base_kwh": 33928.4,
+      "load_high_kwh": 41780.7,
+      "hvac_base_kwh": 18530.5,
+      "peak_base_kw": 70.57,
+      "occ_base_mean": 0.804
+    },
+    "6": {
+      "load_low_kwh": 26600.9,
+      "load_base_kwh": 33658.1,
+      "load_high_kwh": 41121.3,
+      "hvac_base_kwh": 18366.9,
+      "peak_base_kw": 72.1,
+      "occ_base_mean": 0.859
+    },
+    "7": {
+      "load_low_kwh": 27530.4,
+      "load_base_kwh": 34876.7,
+      "load_high_kwh": 42326.8,
+      "hvac_base_kwh": 18935.5,
+      "peak_base_kw": 71.68,
+      "occ_base_mean": 0.879
+    },
+    "8": {
+      "load_low_kwh": 26334.3,
+      "load_base_kwh": 33224.6,
+      "load_high_kwh": 40742.3,
+      "hvac_base_kwh": 17679.4,
+      "peak_base_kw": 69.16,
+      "occ_base_mean": 0.824
+    },
+    "9": {
+      "load_low_kwh": 22706.0,
+      "load_base_kwh": 28115.1,
+      "load_high_kwh": 34372.4,
+      "hvac_base_kwh": 14665.1,
+      "peak_base_kw": 58.33,
+      "occ_base_mean": 0.6
+    },
+    "10": {
+      "load_low_kwh": 21017.1,
+      "load_base_kwh": 25691.2,
+      "load_high_kwh": 31137.3,
+      "hvac_base_kwh": 12661.8,
+      "peak_base_kw": 52.02,
+      "occ_base_mean": 0.481
+    },
+    "11": {
+      "load_low_kwh": 18229.7,
+      "load_base_kwh": 22204.6,
+      "load_high_kwh": 26817.3,
+      "hvac_base_kwh": 9734.0,
+      "peak_base_kw": 45.69,
+      "occ_base_mean": 0.461
+    },
+    "12": {
+      "load_low_kwh": 19577.0,
+      "load_base_kwh": 24293.3,
+      "load_high_kwh": 29664.8,
+      "hvac_base_kwh": 9960.5,
+      "peak_base_kw": 48.85,
+      "occ_base_mean": 0.659
+    }
+  }
+}

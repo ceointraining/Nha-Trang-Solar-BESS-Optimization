@@ -1,0 +1,107 @@
+{
+  "work_package": "WP4",
+  "overall_status": "PASS",
+  "counts": {
+    "PASS": 19,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT CHECKED": 0
+  },
+  "checks": [
+    {
+      "check": "scenario_count_48",
+      "status": "PASS",
+      "detail": "Found 48 scenarios (expected 48)."
+    },
+    {
+      "check": "unique_scenario_ids",
+      "status": "PASS",
+      "detail": "48 unique IDs."
+    },
+    {
+      "check": "nonnegative_capacities",
+      "status": "PASS",
+      "detail": "All PV and BESS capacities >= 0."
+    },
+    {
+      "check": "timestamp_row_count_8760",
+      "status": "PASS",
+      "detail": "master=8760, pv=8760."
+    },
+    {
+      "check": "grid_only_tou_bill_reconciliation",
+      "status": "PASS",
+      "detail": "|independent - model| = 0.0000 VND."
+    },
+    {
+      "check": "wp3_grid_import_reconciliation_all_48",
+      "status": "PASS",
+      "detail": "Max |WP4 - WP3| grid import = 4.999997e-05 kWh."
+    },
+    {
+      "check": "zero_base_case_bess_bill_savings",
+      "status": "PASS",
+      "detail": "Max bill spread across BESS sizes for fixed PV = 0.00e+00 VND."
+    },
+    {
+      "check": "capex_formula_reconciliation",
+      "status": "PASS",
+      "detail": "Max |CAPEX error| = 0.0000e+00 VND."
+    },
+    {
+      "check": "om_formula_reconciliation",
+      "status": "PASS",
+      "detail": "Max |O&M error| = 0.0000e+00 VND."
+    },
+    {
+      "check": "npv_independent_recalculation_all_48",
+      "status": "PASS",
+      "detail": "Max |NPV error| = 3.5763e-07 VND."
+    },
+    {
+      "check": "arb_cyclic_soc_convergence",
+      "status": "PASS",
+      "detail": "Converged=True, final delta=0.000000 kWh, tolerance=0.100 kWh."
+    },
+    {
+      "check": "arb_soc_bounds",
+      "status": "PASS",
+      "detail": "SOC range [20.00, 90.00] kWh (bounds [20.0, 90.0])."
+    },
+    {
+      "check": "arb_power_limits",
+      "status": "PASS",
+      "detail": "Max ch=50.00, dis=44.60 kWh/h (limit 50.0)."
+    },
+    {
+      "check": "arb_no_simultaneous_ch_dis",
+      "status": "PASS",
+      "detail": "Checked all 8760 hours."
+    },
+    {
+      "check": "arb_grid_charge_only_off_peak",
+      "status": "PASS",
+      "detail": "Violations outside off-peak hours: 0."
+    },
+    {
+      "check": "arb_energy_balance",
+      "status": "PASS",
+      "detail": "Max |residual| = 1.421e-14 kWh."
+    },
+    {
+      "check": "sensitivity_tariff_monotonic",
+      "status": "PASS",
+      "detail": "Tariff NPVs: [np.float64(-76.1), np.float64(15.0), np.float64(106.1)] M VND."
+    },
+    {
+      "check": "sensitivity_pv_capex_monotonic",
+      "status": "PASS",
+      "detail": "PV CAPEX NPVs: [np.float64(133.5), np.float64(15.0), np.float64(-103.5)] M VND."
+    },
+    {
+      "check": "sensitivity_arb_cycle_cost_monotonic",
+      "status": "PASS",
+      "detail": "Cycle costs: [0.0, 500.0, 1000.0], NPVs: [np.float64(-767.51), np.float64(-837.24), np.float64(-906.98)] M VND."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+# WP1 PROVISIONAL Assumptions — Synthetic Hotel Electricity-Demand Model
+# STATUS: PROVISIONAL_WP1 (NOT approved Day 1 research assumptions!)
+# Kept strictly separate from config/config.yaml so Day 1 approved baseline
+# remains intact. All values are deterministic bottom-up engineering estimates
+# for a hypothetical 50-room, 7-floor, 2,200 m^2 3-star coastal hotel in Nha Trang.
+#
+# Reference: documentation/methodology.md (Section 2) & assumptions.md
+#   Literature EUI band: ~100-140 kWh/m^2/yr (220-308 MWh/yr at 2,200 m^2)
+#   Literature per-room band: ~7,500-9,000 kWh/room/yr (375-450 MWh/yr at 50 rooms)
+#   (Note: substantive Day 1 range tension documented in docs/wp1_report.md)
+
+meta:
+  assumption_status: "PROVISIONAL_WP1"
+  synthetic_data_label: "SYNTHETIC_NOT_MEASURED"
+  random_seed: null  # Fully deterministic model; no stochastic sampling
+  interval_hours: 1.0
+
+# Seasonal monthly average occupancy factor (Nha Trang coastal tourism pattern)
+# Dry/peak beach season: Mar-Aug; shoulder: Jan-Feb, Sep; rainy/low: Oct-Nov; holiday lift: Dec
+occupancy:
+  status: "PROVISIONAL_WP1"
+  rationale: "Qualitative coastal Nha Trang tourism seasonality; no local hotel booking dataset."
+  uncertainty: "High (±15 percentage points monthly); directly shifts HVAC, DHW, and guest-room demand."
+  monthly_base:
+    1: 0.62
+    2: 0.65
+    3: 0.72
+    4: 0.78
+    5: 0.80
+    6: 0.86
+    7: 0.88
+    8: 0.82
+    9: 0.60
+    10: 0.48
+    11: 0.46
+    12: 0.66
+  weekend_multiplier: 1.08   # Fri/Sat nights higher coastal leisure occupancy
+  weekday_multiplier: 0.97   # Balances weekly mean close to monthly_base
+
+# Scenario multipliers applied cleanly to occupancy and non-weather activity
+scenarios:
+  low:
+    status: "PROVISIONAL_WP1"
+    occupancy_scale: 0.78
+    hvac_capacity_scale: 0.90
+    plug_service_scale: 0.88
+    rationale: "Conservative low-occupancy / mild-cooling year (lower bound sensitivity)."
+  base:
+    status: "PROVISIONAL_WP1"
+    occupancy_scale: 1.00
+    hvac_capacity_scale: 1.00
+    plug_service_scale: 1.00
+    rationale: "Central illustrative 3-star coastal hotel operating case."
+  high:
+    status: "PROVISIONAL_WP1"
+    occupancy_scale: 1.16  # clipped to [0, 0.98]
+    hvac_capacity_scale: 1.15
+    plug_service_scale: 1.14
+    rationale: "High-occupancy / warmer-operation upper sensitivity."
+
+# Bottom-up component parameters (NO double-counting between groups)
+components:
+  # 1. Guest-room plug loads, TVs, minibars (EXCLUDES HVAC & lighting)
+  guest_rooms:
+    status: "PROVISIONAL_WP1"
+    minibar_kw_per_room_avg: 0.040      # 24/7 cycled minibar draw (~0.96 kWh/room/day)
+    plug_kw_per_occ_room_peak: 0.140    # TV, chargers, kettle/hairdryer diversity peak
+    rooms: 50
+    diurnal_diversity_24h:
+      [0.20, 0.15, 0.12, 0.10, 0.12, 0.25, 0.55, 0.70, 0.55, 0.35, 0.25, 0.22,
+       0.25, 0.28, 0.32, 0.40, 0.55, 0.75, 0.90, 1.00, 0.95, 0.80, 0.55, 0.32]
+    rationale: "50 minibars continuous + occupied-room diversity peaking morning check-out & evening."
+
+  # 2. HVAC / Cooling (dominant tropical hotel load ~50-55% target share)
+  # Simple interpretable linear degree-hour + occupancy relationship:
+  #   P_hvac = P_base_common(T2M) * f_hvac_sched[h] + P_room_cool(T2M) * occ_eff * f_room_hvac[h]
+  # where CDH = max(T2M - t_balance_c, 0)
+  hvac:
+    status: "PROVISIONAL_WP1"
+    t_balance_c: 20.0                   # °C cooling balance point (conservative coastal humidity proxy)
+    ref_cdh_c: 8.0                      # °C reference delta-T for nominal design load (T2M=28°C)
+    common_base_kw_at_ref: 8.0          # Lobby, corridors, restaurant base cooling at ref CDH
+    room_cool_kw_per_occ_room_at_ref: 0.56  # Split-AC/VRF average electrical draw per occupied room at ref CDH
+    unoccupied_standby_frac: 0.18       # Small fraction kept conditioned / dehumidified when empty
+    min_temp_factor: 0.25               # Dehumidification / fan floor even in coolest 21°C hours
+    max_temp_factor: 1.55               # Cap to avoid unrealistic runaway on extreme spikes
+    rooms: 50
+    diurnal_room_24h:
+      [0.62, 0.58, 0.55, 0.52, 0.52, 0.55, 0.62, 0.68, 0.62, 0.58, 0.62, 0.72,
+       0.80, 0.86, 0.92, 0.96, 1.00, 1.00, 0.98, 0.95, 0.90, 0.82, 0.75, 0.68]
+    diurnal_common_24h:
+      [0.35, 0.30, 0.28, 0.28, 0.30, 0.42, 0.65, 0.80, 0.85, 0.90, 0.95, 1.00,
+       1.00, 1.00, 1.00, 1.00, 0.95, 0.90, 0.90, 0.85, 0.75, 0.65, 0.50, 0.40]
+    rationale: "Interpretable CDH × occupancy cooling model anchored to 2025 NASA POWER T2M (min 20.8°C, mean 26.7°C)."
+
+  # 3. Lighting (guest rooms, corridors, lobby, exterior/facade)
+  lighting:
+    status: "PROVISIONAL_WP1"
+    installed_kw: 7.0                   # Modern LED retrofit baseline (~3.2 W/m^2 over 2,200 m^2)
+    base_fraction: 0.28                 # Always-on exit/corridor/stair safety lighting
+    variable_fraction: 0.72             # Scaled by occupancy-weighted diurnal curve
+    diurnal_24h:
+      [0.22, 0.18, 0.15, 0.15, 0.18, 0.35, 0.55, 0.50, 0.38, 0.32, 0.30, 0.32,
+       0.32, 0.32, 0.35, 0.42, 0.62, 0.88, 1.00, 1.00, 0.92, 0.75, 0.50, 0.30]
+    rationale: "LED lighting across 7 floors; evening peak coincides with EVN 17:30-22:30 peak window."
+
+  # 4. Kitchen & Commercial Refrigeration
+  kitchen_ref:
+    status: "PROVISIONAL_WP1"
+    refrigeration_kw_const: 1.8         # 24/7 commercial fridges, freezer, cold prep
+    cooking_kw_peak: 5.8                # Electric induction/ovens/steamer diversified average
+    occ_elasticity: 0.55                # Fraction of cooking load scaling with occupancy
+    diurnal_cooking_24h:
+      [0.05, 0.05, 0.05, 0.05, 0.15, 0.55, 0.95, 1.00, 0.65, 0.30, 0.45, 0.75,
+       0.80, 0.45, 0.20, 0.25, 0.55, 0.85, 0.90, 0.70, 0.35, 0.15, 0.08, 0.05]
+    rationale: "Morning breakfast buffer (06-09), modest lunch (11-14), dinner service (17-20)."
+
+  # 5. Laundry (in-house linen/towel wash & drying)
+  laundry:
+    status: "PROVISIONAL_WP1"
+    installed_avg_kw_peak: 4.5          # Diversified washer/extractor/dryer electric load
+    occ_elasticity: 0.80                # Strongly driven by room turnover / occupancy
+    diurnal_24h:
+      [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.15, 0.55, 0.90, 1.00, 0.95,
+       0.75, 0.85, 0.90, 0.65, 0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+    rationale: "Daytime housekeeping window (08:00-16:00 ICT), coinciding nicely with solar PV hours."
+
+  # 6. Electric Domestic Water Heating (DHW)
+  water_heating:
+    status: "PROVISIONAL_WP1"
+    heat_pump_backup_kw_peak: 6.5       # Hybrid/electric resistance DHW diversified peak (50 rooms)
+    occ_elasticity: 0.85
+    diurnal_24h:
+      [0.10, 0.08, 0.08, 0.08, 0.12, 0.35, 0.75, 0.90, 0.65, 0.30, 0.20, 0.20,
+       0.22, 0.20, 0.22, 0.35, 0.65, 0.95, 1.00, 0.90, 0.70, 0.45, 0.25, 0.15]
+    rationale: "Morning & evening shower peaks; excludes solar thermal assumption (electric only)."
+
+  # 7. Common Areas (reception, IT/Wi-Fi, back-of-house offices; EXCLUDES HVAC & lighting)
+  common_areas:
+    status: "PROVISIONAL_WP1"
+    base_kw: 1.1                        # Network, CCTV, PMS server, reception PCs, vending
+    variable_kw_peak: 1.7               # Front-desk, office equipment, lobby appliances
+    diurnal_24h:
+      [0.15, 0.12, 0.10, 0.10, 0.12, 0.25, 0.55, 0.80, 0.95, 1.00, 1.00, 0.95,
+       0.90, 0.95, 1.00, 0.95, 0.85, 0.80, 0.75, 0.65, 0.50, 0.35, 0.25, 0.18]
+    rationale: "Continuous hotel IT/security base plus daytime administrative and lobby equipment."
+
+  # 8. Pumps, Elevators & Auxiliaries (booster pumps, elevators, exhaust fans, fire/sewage standby)
+  pumps_aux:
+    status: "PROVISIONAL_WP1"
+    base_kw: 1.3                        # Continuous exhaust/fresh-air fans, control panels, sump
+    variable_kw_peak: 2.7               # 2 passenger elevators + booster pumps + kitchen exhaust
+    diurnal_24h:
+      [0.18, 0.14, 0.12, 0.12, 0.15, 0.35, 0.70, 0.88, 0.80, 0.68, 0.62, 0.68,
+       0.72, 0.68, 0.68, 0.75, 0.85, 0.95, 1.00, 0.95, 0.80, 0.60, 0.40, 0.25]
+    rationale: "Vertical transport & water pressure boosting correlated with guest movement."

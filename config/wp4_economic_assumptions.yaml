@@ -1,0 +1,210 @@
+# WP4 — Techno-Economic Assessment Assumptions (2027–2036)
+# Authorized workspace: D:\Grade 12\NhaTrang-Solar-BESS-Optimization
+# WP1–WP3 configs and outputs are READ-ONLY. All WP4 economic parameters live here.
+#
+# Status labels:
+#   VERIFIED_SOURCE        — Directly traced to config/config.yaml or published official decision
+#   PROVISIONAL_ASSUMPTION — Transparent engineering/market benchmark pending local quotation
+#   UNRESOLVED             — Not yet verified from an official primary source
+
+metadata:
+  work_package: "WP4"
+  model_name: "WP4 10-Year Techno-Economic Assessment (PV + BESS, Nha Trang Hotel)"
+  analysis_period_start_year: 2027
+  analysis_period_end_year: 2036
+  analysis_horizon_years: 10
+  reference_weather_load_year: 2025
+  weather_load_note: >-
+    2025 NASA POWER weather and synthetic hotel load are used strictly as a repeatable
+    historical reference-year proxy, NOT as a future weather or demand forecast.
+  currency: "VND"
+  price_framework: "real"
+  financial_base_year: 2026
+  vat_included: false
+  timing_convention: "Year 0 = initial CAPEX (end-2026); Years 1-10 = annual operating cash flows (2027-2036)"
+
+parameters:
+  discount_rate_real:
+    value: 0.08
+    unit: "fraction/yr"
+    currency: null
+    source: "Indicative commercial WACC/opportunity-cost benchmark for Vietnam (real, ex-inflation)"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Real discount rate paired consistently with constant-real VND cash flows. Sensitivity: 6% / 8% / 10%."
+
+  capex_pv_vnd_per_kwp:
+    value: 16000000
+    unit: "VND/kWp"
+    currency: "VND"
+    source: "Indicative turnkey commercial rooftop PV benchmark in Vietnam (ex-VAT, incl. modules, inverter, BOS, installation)"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Not a commercial quotation. Sensitivity: +/-20% (12.8M / 16.0M / 19.2M VND/kWp)."
+
+  capex_bess_vnd_per_kwh:
+    value: 9500000
+    unit: "VND/kWh"
+    currency: "VND"
+    source: "Indicative AC-coupled commercial LFP BESS installed-system benchmark (ex-VAT, incl. PCS, enclosure, BMS, installation)"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "System-level cost, not battery-cell cost. Sensitivity: +/-25% (7.125M / 9.5M / 11.875M VND/kWh)."
+
+  opex_pv_pct_capex_per_yr:
+    value: 0.015
+    unit: "fraction of PV CAPEX/yr"
+    currency: "VND"
+    source: "Standard commercial rooftop PV O&M benchmark (cleaning, inspection, minor maintenance)"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Annual real O&M cost as 1.5% of initial PV CAPEX. Does not include inverter replacement within 10 years."
+
+  opex_bess_pct_capex_per_yr:
+    value: 0.015
+    unit: "fraction of BESS CAPEX/yr"
+    currency: "VND"
+    source: "Standard commercial LFP BESS O&M benchmark (monitoring, preventive maintenance, auxiliary cooling)"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Annual real O&M cost as 1.5% of initial BESS CAPEX."
+
+  pv_annual_degradation_rate:
+    value: 0.005
+    unit: "fraction/yr"
+    currency: null
+    source: "Typical Tier-1 mono-Si module annual degradation assumption (0.5%/yr)"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Applied as (1 - d)^(t-1) in operating year t (t=1..10). Sensitivity: 0.0% / 0.5% / 0.8%."
+
+  real_tariff_escalation_per_yr:
+    value: 0.0
+    unit: "fraction/yr"
+    currency: null
+    source: "config/config.yaml economics.real_tariff_escalation_per_yr"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Base case holds tariffs constant in real VND. Sensitivity tests 0% / 2% / 4% real escalation."
+
+  bess_replacement_in_10yr:
+    value: false
+    unit: "boolean"
+    currency: null
+    source: "No replacement assumed within 10-year horizon under zero-cycle base case"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Calendar life >= 10 yrs assumed for LFP. Residual value at Year 10 = 0 VND (conservative)."
+
+  bess_cycle_degradation_cost_vnd_per_kwh_throughput:
+    value: 0.0
+    unit: "VND/kWh discharged"
+    currency: "VND"
+    source: "Zero in frozen WP3 base case (zero throughput). Tested transparently in alternative TOU arbitrage case."
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Base case has 0 kWh throughput; no artificial cycle cost is applied."
+
+  pv_year10_residual_fraction:
+    value: 0.0
+    unit: "fraction of initial CAPEX"
+    currency: "VND"
+    source: "config/config.yaml economics.pv_year10_residual_fraction"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Conservative zero salvage value at end of Year 10."
+
+  bess_year10_residual_fraction:
+    value: 0.0
+    unit: "fraction of initial CAPEX"
+    currency: "VND"
+    source: "config/config.yaml economics.bess_year10_residual_fraction"
+    source_date: "2026"
+    status: "PROVISIONAL_ASSUMPTION"
+    note: "Conservative zero salvage value at end of Year 10."
+
+tariff:
+  customer_category: "Tourist accommodation establishment (hypothetical 50-room hotel)"
+  voltage_level_base: "low_voltage_le_1kv"
+  voltage_level_note: >-
+    Inherited from config/config.yaml economics.voltage_level_base (low_voltage_le_1kv).
+    Medium voltage (> 1 kV) is included as a tariff sensitivity.
+  tariff_decision: "2892/QD-BCT"
+  tariff_effective_date: "2026-11-01"
+  tou_schedule_decision: "963/QD-BCT"
+  tou_schedule_effective_date: "2026-04-22"
+  status: "VERIFIED_SOURCE"
+  status_note: >-
+    Rates and TOU windows are read directly from config/config.yaml (Decision 2892/QD-BCT
+    and 963/QD-BCT, ex-VAT). Confirm official PDF text before external publication.
+  public_holidays_rule:
+    value: null
+    status: "UNRESOLVED"
+    note: "Public holidays are treated as regular weekdays/Sundays according to calendar day_of_week."
+  boundary_hour_weighting: "time_proportioned"
+  boundary_hour_note: >-
+    On Mon–Sat (day_of_week 0–5), hours 17:00 and 22:00 span a 17:30 or 22:30 TOU boundary
+    and are weighted 0.5 * normal + 0.5 * peak. Sunday (day_of_week 6) has no peak period.
+  rates_vnd_per_kwh_ex_vat:
+    low_voltage_le_1kv:
+      normal: 1966
+      off_peak: 1274
+      peak: 3586
+    medium_voltage_gt_1kv:
+      normal: 1814
+      off_peak: 1166
+      peak: 3348
+
+alternative_tou_arbitrage:
+  enabled: true
+  representative_pv_kwp: 33.64
+  representative_bess_kwh: 100.0
+  duration_hours: 2.0
+  soc_min: 0.20
+  soc_max: 0.90
+  initial_soc: 0.50
+  round_trip_efficiency: 0.90
+  cyclic_soc_tolerance_kwh: 0.1
+  cyclic_max_iter: 20
+  charge_hours_ict_daily: [0, 1, 2, 3, 4, 5]     # 00:00–06:00 off-peak daily
+  discharge_hours_ict_mon_sat: [17, 18, 19, 20, 21, 22] # 17:30–22:30 peak Mon–Sat (time-proportioned)
+  discharge_weight_boundary_hours:
+    17: 0.5   # 17:30–18:00 is peak
+    18: 1.0
+    19: 1.0
+    20: 1.0
+    21: 1.0
+    22: 0.5   # 22:00–22:30 is peak
+  allow_grid_export: false
+  allow_simultaneous_ch_dis: false
+  cycle_degradation_cost_vnd_per_kwh_discharged: 0.0  # Separate sensitivity parameter (0 base)
+  note: >-
+    Separate WP4 sensitivity only. Does NOT modify or overwrite frozen WP3 base-case results.
+    Off-peak grid charging increases off-peak grid imports; peak discharge reduces peak grid imports.
+
+sensitivity:
+  representative_scenario_id: "PV33.64_BESS0"
+  representative_bess_scenario_id: "PV33.64_BESS100"
+  pv_capex_multipliers: [0.8, 1.0, 1.2]
+  bess_capex_multipliers: [0.75, 1.0, 1.25]
+  tariff_level_multipliers: [0.85, 1.0, 1.15]
+  tariff_escalation_rates: [0.0, 0.02, 0.04]
+  discount_rates: [0.06, 0.08, 0.10]
+  pv_degradation_rates: [0.0, 0.005, 0.008]
+  arb_cycle_cost_sensitivity_vnd_per_kwh_discharged: [0.0, 500.0, 1000.0]
+  alternative_voltage_level: "medium_voltage_gt_1kv"
+
+io:
+  wp1_config: "config/config.yaml"
+  wp3_config: "config/wp3_bess_assumptions.yaml"
+  master_input_csv: "data/processed/master_nhatrang_2025.csv"
+  pv_input_csv: "data/processed/pv_generation_2025.csv"
+  wp3_scenario_summary_csv: "data/processed/pv_bess_scenario_summary_2025.csv"
+  scenario_economics_csv: "data/processed/wp4_scenario_economics_2025_proxy.csv"
+  annual_cash_flows_csv: "data/processed/wp4_annual_cash_flows_2027_2036.csv"
+  sensitivity_csv: "data/processed/wp4_sensitivity_results.csv"
+  arbitrage_summary_csv: "data/processed/wp4_tou_arbitrage_summary.csv"
+  arbitrage_dispatch_csv: "data/processed/wp4_tou_arbitrage_dispatch_2025.csv"
+  summary_json: "results/tables/wp4_economic_summary.json"
+  qa_summary_json: "results/tables/wp4_economic_qa_summary.json"
+  chart_dir: "results/charts"

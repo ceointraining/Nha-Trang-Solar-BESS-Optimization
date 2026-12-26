@@ -1,0 +1,50 @@
+# WP2 — Solar PV Generation Model Assumptions (Normalized 1 kWp DC Reference)
+# Status: PROVISIONAL_WP2 — representative engineering defaults, NOT a real installed PV system.
+# Location, coordinates, timezone, target year, transposition model, gamma_pmax_per_c, and dc_ac_ratio
+# are read dynamically from config/config.yaml (WP1 single source of truth) to avoid duplication.
+
+status: "PROVISIONAL_WP2"
+
+system:
+  reference_dc_capacity_kwp: 1.0        # Normalized reference system (1 kWp = 1,000 W DC)
+  surface_tilt_deg: 12.0                # C: Provisional tilt assumption for the WP2 reference model; not independently optimized
+  surface_azimuth_deg: 180.0            # pvlib convention: 0=N, 90=E, 180=S, 270=W (South-facing)
+  ground_albedo: 0.25                   # Typical flat concrete/light-urban rooftop albedo
+
+solar_position:
+  midpoint_shift_minutes: 30            # Shift hour-beginning timestamps by +30 min to interval midpoint
+  method: "nrel_numpy"                  # pvlib solarposition default
+
+transposition:
+  model_source: "config.yaml"           # Read pv.transposition_model ("haydavies") from WP1 config
+  dni_extra_method: "spencer"           # Extraterrestrial DNI for Hay-Davies anisotropy index
+
+temperature_model:
+  model: "faiman"
+  u0: 25.0                              # W/(m^2*C) — pvlib Faiman default (open/rack-mounted ref.)
+  u1: 6.84                              # W*s/(m^3*C) — pvlib Faiman default
+  wind_speed_input_note: >-
+    NASA POWER WS10M is gridded 10 m wind speed, not a module-height measurement.
+    Used directly without vertical wind-shear adjustment as a provisional assumption.
+
+dc_model:
+  model: "pvwatts_dc"
+  gamma_pdc_source: "config.yaml"       # Read pv.gamma_pmax_per_c (-0.0029 /C) from WP1 config
+  temp_ref_c: 25.0                      # STC reference cell temperature (C)
+  dc_loss_fraction: 0.10                # 10% total DC loss (soiling, mismatch, wiring, LID, shading);
+                                        # excludes temperature and inverter losses (applied exactly once)
+  nighttime_tolerance_kw: 1.0e-6        # Numerical tolerance for nighttime generation QA check
+
+inverter_model:
+  model: "pvwatts_ac"
+  dc_ac_ratio_source: "config.yaml"     # Read pv.dc_ac_ratio (1.15) from WP1 config
+  eta_inv_nom: 0.96                     # Nominal inverter efficiency (PVWatts)
+  eta_inv_ref: 0.9637                   # Reference inverter efficiency (pvlib PVWatts default)
+  clipping_tolerance_kw: 1.0e-6         # Allowed numerical tolerance for inverter AC-limit guard (kW)
+
+io:
+  master_input_csv: "data/processed/master_nhatrang_2025.csv"
+  output_csv: "data/processed/pv_generation_2025.csv"
+  qa_summary_json: "results/tables/wp2_pv_qa_summary.json"
+  pv_summary_json: "results/tables/wp2_pv_summary.json"
+  chart_dir: "results/charts"
